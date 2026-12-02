@@ -1980,7 +1980,7 @@
     </section>
 
     <footer class="notice-foot">
-      <div>注：学历大盘人数比例（专科 40.29% · 本科 49.90% · 硕士 8.09% · 博士 1.72%）参照教育部《2025年全国教育事业发展统计公报》；全量收录 <strong>2,952 所教育部备案普通高校</strong>（基于 MIT 开源项目 <code>roy-tian/cn-universities</code> 融合 2026 软科排名与 83 个标准专业目录），数据保存在浏览器本地 <code>localStorage</code>。</div>
+      <div>注：学历大盘人数比例（专科 40.29% · 本科 49.90% · 硕士 8.09% · 博士 1.72%）参照教育部《2025年全国教育事业发展统计公报》；全量收录 <strong>2,952 所教育部备案普通高校</strong>（含标识码与省份性质，基于 MIT 开源项目 <code>roy-tian/cn-universities</code> 融合 2026 软科排名与 103 个标准专业目录），数据保存在浏览器本地 <code>localStorage</code>。</div>
       <div style="margin-top:6px;font-weight:700;color:var(--ink-sub);">
         作者：<a href="https://github.com/Mr5h1t" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);text-decoration:none;border-bottom:1px dashed var(--accent);">GitHub @Mr5h1t</a>
         ·
@@ -2213,7 +2213,7 @@
       };
 
       /* =========================================================
-         二、全量 2,952 所教育部备案普通高校解码与标准专业目录（83个）
+         二、全量 2,952 所教育部备案普通高校解码与标准专业目录（103个）
          ========================================================= */
       function buildFullSchoolsDB() {
         const db = {
@@ -2225,9 +2225,9 @@
         if (!raw || !Array.isArray(raw.rows)) {
           return db;
         }
-        const { groups, tiers, rks, rows, overrides } = raw;
+        const { groups, tiers, rks, provinces, ownerships, rows, overrides } = raw;
         for (let i = 0; i < rows.length; i++) {
-          const [grpIdx, name, city, tierIdx, rkIdx, schoolScore, kind] = rows[i];
+          const [grpIdx, name, city, tierIdx, rkIdx, schoolScore, kind, code, provIdx, ownIdx] = rows[i];
           const grp = groups[grpIdx];
           if (!db[grp]) continue;
           const obj = {
@@ -2236,7 +2236,10 @@
             tier: tiers[tierIdx],
             rkTag: rks[rkIdx],
             schoolScore,
-            kind
+            kind,
+            code: code || '',
+            province: (provinces && provinces[provIdx]) || '',
+            ownership: (ownerships && ownerships[ownIdx]) || '公办'
           };
           const ov = overrides && overrides[name];
           if (ov) {
@@ -2254,7 +2257,7 @@
       const SCHOOLS_DB = buildFullSchoolsDB();
 
       /**
-       * 教育部标准专业目录数据库（共 83 个规范名称：57 个本科专业 + 26 个高职专科专业）
+       * 教育部标准专业目录数据库（共 103 个规范名称：71 个本科专业 + 32 个高职专科专业）
        * scene: 'tech' | 'med' | 'lab' | 'biz' | 'arts' | 'civil' | 'voc'
        * isPit: 是否属于网梗“天坑专业”（生化环材/土木）
        */
@@ -2354,7 +2357,29 @@
         { name: '现代物流管理', category: '财经商贸大类 · 高职', scene: 'voc', majorScore: 62, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 0, hair: 4, sleep: 4, wealth: 0, social: 8, job: 2 } },
         { name: '大数据与会计', category: '财经商贸大类 · 高职', scene: 'biz', majorScore: 70, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 4, hair: 2, sleep: 2, wealth: 2, social: 8, job: 6 } },
         { name: '学前教育', category: '教育与体育大类 · 高职', scene: 'arts', majorScore: 60, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 4, hair: 6, sleep: 4, wealth: -4, social: 12, job: 0 } },
-        { name: '现代殡葬技术与管理', category: '公共管理与服务大类 · 高职', scene: 'voc', majorScore: 76, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 4, hair: 6, sleep: 4, wealth: 12, social: -4, job: 20 } }
+        { name: '现代殡葬技术与管理', category: '公共管理与服务大类 · 高职', scene: 'voc', majorScore: 76, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 4, hair: 6, sleep: 4, wealth: 12, social: -4, job: 20 } },
+
+        // 农林/艺术/体育门类标准专业目录（20个，补齐 12 大学科门类）
+        { name: '农学', category: '农学 · 植物生产类', scene: 'lab', sub: 'agri', majorScore: 66, isHot: false, isPit: false, mod: { gpa: 4, hair: 4, sleep: 4, wealth: -2, social: 6, job: 0 } },
+        { name: '园艺', category: '农学 · 植物生产类', scene: 'lab', sub: 'agri', majorScore: 66, isHot: false, isPit: false, mod: { gpa: 4, hair: 6, sleep: 6, wealth: -2, social: 6, job: 0 } },
+        { name: '动物医学', category: '农学 · 动物医学类', scene: 'lab', sub: 'agri', majorScore: 78, isHot: false, isPit: false, mod: { gpa: 6, hair: 2, sleep: 0, wealth: 4, social: 6, job: 12 } },
+        { name: '林学', category: '农学 · 林学类', scene: 'lab', sub: 'agri', majorScore: 65, isHot: false, isPit: false, mod: { gpa: 4, hair: 6, sleep: 6, wealth: -2, social: 4, job: -2 } },
+        { name: '水产养殖学', category: '农学 · 水产类', scene: 'lab', sub: 'agri', majorScore: 66, isHot: false, isPit: false, mod: { gpa: 2, hair: 4, sleep: 4, wealth: 0, social: 6, job: 0 } },
+        { name: '视觉传达设计', category: '艺术学 · 设计学类', scene: 'arts', sub: 'art', majorScore: 72, isHot: false, isPit: false, mod: { gpa: 2, hair: -6, sleep: -12, wealth: 4, social: 10, job: 4 } },
+        { name: '数字媒体艺术', category: '艺术学 · 设计学类', scene: 'arts', sub: 'art', majorScore: 76, isHot: false, isPit: false, mod: { gpa: 4, hair: -8, sleep: -12, wealth: 6, social: 10, job: 8 } },
+        { name: '音乐表演', category: '艺术学 · 音乐与舞蹈学类', scene: 'arts', sub: 'art', majorScore: 68, isHot: false, isPit: false, mod: { gpa: 2, hair: 6, sleep: 2, wealth: 4, social: 16, job: 0 } },
+        { name: '播音与主持艺术', category: '艺术学 · 戏剧与影视学类', scene: 'arts', sub: 'art', majorScore: 68, isHot: false, isPit: false, mod: { gpa: 4, hair: 4, sleep: 2, wealth: 4, social: 18, job: 0 } },
+        { name: '美术学', category: '艺术学 · 美术学类', scene: 'arts', sub: 'art', majorScore: 66, isHot: false, isPit: false, mod: { gpa: 4, hair: 2, sleep: -4, wealth: 0, social: 8, job: -2 } },
+        { name: '广播电视编导', category: '艺术学 · 戏剧与影视学类', scene: 'arts', sub: 'art', majorScore: 66, isHot: false, isPit: false, mod: { gpa: 2, hair: -4, sleep: -10, wealth: 2, social: 14, job: -2 } },
+        { name: '体育教育', category: '教育学 · 体育学类', scene: 'arts', sub: 'sport', majorScore: 72, isHot: false, isPit: false, mod: { gpa: 0, hair: 10, sleep: 10, wealth: 2, social: 16, job: 6 } },
+        { name: '运动训练', category: '教育学 · 体育学类', scene: 'arts', sub: 'sport', majorScore: 72, isHot: false, isPit: false, mod: { gpa: 0, hair: 10, sleep: 8, wealth: 4, social: 16, job: 6 } },
+        { name: '社会体育指导与管理', category: '教育学 · 体育学类', scene: 'arts', sub: 'sport', majorScore: 68, isHot: false, isPit: false, mod: { gpa: 0, hair: 8, sleep: 10, wealth: 2, social: 16, job: 2 } },
+        { name: '现代农业技术', category: '农林牧渔大类 · 高职', scene: 'lab', sub: 'agri', majorScore: 66, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 2, hair: 6, sleep: 6, wealth: 0, social: 6, job: 4 } },
+        { name: '畜牧兽医', category: '农林牧渔大类 · 高职', scene: 'lab', sub: 'agri', majorScore: 74, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 2, hair: 4, sleep: 2, wealth: 4, social: 6, job: 12 } },
+        { name: '园林技术', category: '农林牧渔大类 · 高职', scene: 'lab', sub: 'agri', majorScore: 66, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 2, hair: 6, sleep: 6, wealth: 0, social: 6, job: 2 } },
+        { name: '数字媒体艺术设计', category: '文化艺术大类 · 高职', scene: 'arts', sub: 'art', majorScore: 70, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 2, hair: -4, sleep: -6, wealth: 2, social: 8, job: 4 } },
+        { name: '动漫制作技术', category: '文化艺术大类 · 高职', scene: 'arts', sub: 'art', majorScore: 69, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 0, hair: -6, sleep: -8, wealth: 2, social: 8, job: 4 } },
+        { name: '体育运营与管理', category: '教育与体育大类 · 高职', scene: 'arts', sub: 'sport', majorScore: 68, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 0, hair: 8, sleep: 8, wealth: 2, social: 14, job: 4 } }
       ];
 
       // 天赋与命运词条库（百余条词条，按学历/专业场景/稀有度严格约束）
@@ -2715,13 +2740,16 @@
         if (kind === 'normal') {
           return ['arts', 'biz', 'tech', 'lab'].includes(m.scene);
         }
+        if (kind === 'sport') {
+          return m.sub === 'sport';
+        }
         if (kind === 'art') {
           return degree === '专科'
-            ? ['arts', 'biz', 'tech'].includes(m.scene)
-            : (['arts', 'biz'].includes(m.scene) || m.name === '软件工程' || m.name === '人工智能');
+            ? (m.sub === 'art' || ['学前教育', '电子商务'].includes(m.name))
+            : (m.sub === 'art' || ['新闻学', '传播学', '英语', '汉语言文学'].includes(m.name));
         }
         if (kind === 'agri') {
-          return ['lab', 'biz', 'tech', 'civil'].includes(m.scene);
+          return m.sub === 'agri' || ['生物科学', '生物工程', '食品科学与工程', '环境工程', '园林技术', '工商管理', '计算机科学与技术', '大数据技术'].includes(m.name);
         }
         if (kind === 'civil') {
           return ['civil', 'tech', 'biz', 'voc'].includes(m.scene);
@@ -3171,6 +3199,9 @@
           degree: entry.degree,
           school: schoolObj.name,
           city: schoolObj.city,
+          province: schoolObj.province || '',
+          ownership: schoolObj.ownership || '',
+          code: schoolObj.code || '',
           tier: tierDisplay,
           rkTag: schoolObj.rkTag || '软科在榜',
           major: majorObj.name,
@@ -3654,11 +3685,11 @@
 
                 <div class="meta-grid">
                   <div class="meta-cell">
-                    <span class="k">学历层次 / 城市</span>
-                    <strong>${escapeHtml(card.degree)} · ${escapeHtml(card.city)}</strong>
+                    <span class="k">学历 / 性质 / 地区</span>
+                    <strong>${escapeHtml(card.degree)}${card.ownership ? ' · ' + escapeHtml(card.ownership) : ''} · ${escapeHtml(card.province && card.province !== card.city ? card.province + '·' + card.city : card.city)}</strong>
                   </div>
                   <div class="meta-cell">
-                    <span class="k">当前年级 / 毕业状态</span>
+                    <span class="k">当前年级 / 毕业状态${card.code ? ' · 标识码 ' + escapeHtml(card.code) : ''}</span>
                     <strong>${escapeHtml(card.grade)} · ${escapeHtml(card.gradStatus)}</strong>
                   </div>
                 </div>
@@ -4182,10 +4213,12 @@
         ctx.stroke();
         ctx.fillStyle = '#57606a';
         ctx.font = `600 16px ${fontSans}`;
-        ctx.fillText('学历层次 / 城市', 88, yCursor + 26);
+        ctx.fillText('学历 / 性质 / 地区', 88, yCursor + 26);
         ctx.fillStyle = '#1f2329';
-        ctx.font = `800 20px ${fontSans}`;
-        ctx.fillText(`${card.degree} · ${card.city}`, 88, yCursor + 56);
+        ctx.font = `800 19px ${fontSans}`;
+        const regionText = card.province && card.province !== card.city ? `${card.province}·${card.city}` : card.city;
+        const ownText = card.ownership ? ` · ${card.ownership}` : '';
+        ctx.fillText(`${card.degree}${ownText} · ${regionText}`, 88, yCursor + 56);
 
         drawRoundRectPath(ctx, 70 + boxW + 18, yCursor, boxW, 74, 12);
         ctx.fillStyle = '#f6f2e9';
@@ -4193,8 +4226,8 @@
         ctx.strokeStyle = '#dfd6c5';
         ctx.stroke();
         ctx.fillStyle = '#57606a';
-        ctx.font = `600 16px ${fontSans}`;
-        ctx.fillText('当前年级 / 毕业状态', 88 + boxW + 18, yCursor + 26);
+        ctx.font = `600 15px ${fontSans}`;
+        ctx.fillText(`年级状态${card.code ? ' · 标识码 ' + card.code : ''}`, 88 + boxW + 18, yCursor + 26);
         ctx.fillStyle = '#1f2329';
         ctx.font = `800 18px ${fontSans}`;
         const gLines = wrapCanvasText(ctx, `${card.grade} · ${card.gradStatus}`, boxW - 36);
