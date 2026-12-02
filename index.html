@@ -658,43 +658,91 @@
 
     .archive-card {
       background: var(--bg-card);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(120, 100, 70, 0.028) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(120, 100, 70, 0.025) 0 1px, transparent 1px 4px);
       border-radius: 20px;
       border: 2px solid var(--ink-main);
-      box-shadow: var(--shadow-lg);
+      box-shadow:
+        0 2px 0 #d6ccb8,
+        0 4px 0 #c6baa3,
+        var(--shadow-lg);
       padding: 18px 20px 20px;
       position: relative;
       overflow: hidden;
       transform-style: preserve-3d;
       transition: transform 0.2s ease;
-      animation: cardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cardRevealNormal 0.44s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes cardReveal {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes cardRevealNormal {
+      from { opacity: 0; transform: translateY(16px) scale(0.95) rotateY(-16deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+    }
+
+    @keyframes cardRevealSR {
+      from { opacity: 0; transform: translateY(20px) scale(0.92) rotateY(-180deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+    }
+
+    @keyframes cardRevealSSR {
+      0% { opacity: 0; transform: translateY(-40px) scale(0.86) rotateY(-360deg); }
+      75% { opacity: 1; transform: translateY(4px) scale(1.02) rotateY(10deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+    }
+
+    @keyframes cardRevealUR {
+      0% { opacity: 0; transform: translateY(-60px) scale(0.75) rotateY(-540deg); filter: brightness(1.4); }
+      70% { opacity: 1; transform: translateY(6px) scale(1.04) rotateY(12deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); filter: brightness(1); }
     }
 
     .archive-card[data-rarity="N"] { border-color: var(--n-color); }
-    .archive-card[data-rarity="R"] { border-color: var(--r-color); }
-    .archive-card[data-rarity="SR"] { border-color: var(--sr-color); box-shadow: 0 14px 36px rgba(124, 58, 237, 0.18); }
+    .archive-card[data-rarity="R"] {
+      border-color: var(--r-color);
+      box-shadow: 0 2px 0 #bfdbfe, 0 4px 0 #93c5fd, 0 14px 32px rgba(37, 99, 235, 0.16);
+    }
+    .archive-card[data-rarity="SR"] {
+      border-color: var(--sr-color);
+      box-shadow: 0 2px 0 #ddd6fe, 0 4px 0 #c4b5fd, 0 14px 38px rgba(124, 58, 237, 0.24);
+      animation: cardRevealSR 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .archive-card[data-rarity="SSR"] {
       border-color: var(--ssr-color);
-      box-shadow: 0 16px 42px rgba(217, 119, 6, 0.28);
-      background: linear-gradient(180deg, #fffdf7 0%, #fff8eb 100%);
+      box-shadow: 0 2px 0 #fde68a, 0 4px 0 #f59e0b, 0 18px 46px rgba(217, 119, 6, 0.34);
+      background-color: #fffdf5;
+      background-image:
+        repeating-linear-gradient(58deg, rgba(251, 191, 36, 0.08) 0 2px, transparent 2px 7px),
+        linear-gradient(180deg, #fffdf7 0%, #fff6df 100%);
+      animation: cardRevealSSR 0.68s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .archive-card[data-rarity="UR"] {
       border: 2.5px solid #c026d3;
-      box-shadow: 0 18px 48px rgba(219, 39, 119, 0.28);
-      background: linear-gradient(155deg, #fffdf9 0%, #fdf4ff 52%, #fffbeb 100%);
+      box-shadow: 0 2px 0 #fbcfe8, 0 5px 0 #c084fc, 0 22px 54px rgba(219, 39, 119, 0.36);
+      background-color: #fffdf9;
+      background-image:
+        repeating-linear-gradient(58deg, rgba(236, 72, 153, 0.07) 0 2px, rgba(168, 85, 247, 0.06) 2px 4px, transparent 4px 9px),
+        linear-gradient(145deg, #fffdf9 0%, #fdf2ff 50%, #fffbeb 100%);
+      animation: cardRevealUR 0.82s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* SSR/UR 流光 */
+    /* UR 卡背后全彩光晕与 SR/SSR 光效 */
+    .archive-card[data-rarity="UR"]::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, rgba(236, 72, 153, 0.14), rgba(250, 204, 21, 0.12), rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.14), rgba(236, 72, 153, 0.14));
+      animation: holoSpin 9s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes holoSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* SSR/UR 流光扫光 */
     .archive-card[data-rarity="SSR"]::after,
     .archive-card[data-rarity="UR"]::after {
       content: "";
@@ -703,15 +751,21 @@
       left: -60%;
       width: 45%;
       height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.62), transparent);
       transform: rotate(22deg);
-      animation: sheenSweep 3.8s infinite;
+      animation: sheenSweep 3.4s infinite;
       pointer-events: none;
+      z-index: 1;
     }
 
     @keyframes sheenSweep {
-      0%, 60% { left: -65%; }
+      0%, 58% { left: -65%; }
       100% { left: 135%; }
+    }
+
+    .archive-card[data-rarity="UR"] .score-pill {
+      background: linear-gradient(90deg, #db2777, #9333ea, #d97706);
+      color: #fff;
     }
 
     .card-top-bar {
@@ -781,10 +835,10 @@
     .fav-btn:hover { transform: scale(1.08); }
     .fav-btn.is-fav { color: #e11d48; border-color: #fda4af; background: #fff1f2; }
 
-    /* 卡牌主体：左侧信息+插画，右侧六维雷达 */
+    /* 卡牌主体：顶部/左侧宽屏内嵌像素画框 + 身份档案 */
     .card-hero {
       display: grid;
-      grid-template-columns: 140px 1fr;
+      grid-template-columns: 204px 1fr;
       gap: 14px;
       align-items: stretch;
       margin-bottom: 14px;
@@ -792,27 +846,49 @@
       z-index: 2;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .card-hero {
         grid-template-columns: 1fr;
       }
     }
 
     .scene-box {
-      border-radius: 14px;
-      border: 1.5px solid var(--line-strong);
-      background: var(--bg-paper);
+      border-radius: 12px;
+      border: 2px solid #3f382e;
+      background: #1e293b;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 148px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(31, 35, 41, 0.16);
     }
 
-    .scene-box svg {
+    .scene-frame {
+      position: relative;
       width: 100%;
-      height: 118px;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .pixel-scene-canvas {
+      width: 100%;
+      height: 100%;
       display: block;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+    }
+
+    /* 仿《1000亿分之一》画框内阴影与斜向玻璃高光 */
+    .scene-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%, transparent 100%);
+      pointer-events: none;
     }
 
     .scene-caption {
@@ -820,9 +896,28 @@
       font-weight: 700;
       text-align: center;
       padding: 5px 6px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 253, 248, 0.94);
       border-top: 1px solid var(--line-soft);
+      color: var(--ink-main);
+    }
+
+    /* 学籍机读码 MRZ（仿《80亿分之一》护照风防伪底码） */
+    .mrz-strip {
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(236, 228, 212, 0.62);
+      border: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.45;
+      letter-spacing: 0.7px;
       color: var(--ink-sub);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
     }
 
     .identity-box {
@@ -1159,6 +1254,25 @@
     .mini-card[data-rarity="SR"] { border-color: #c4b5fd; }
     .mini-card[data-rarity="SSR"] { border-color: #fbbf24; background: #fffdf5; }
     .mini-card[data-rarity="UR"] { border-color: #f472b6; background: linear-gradient(145deg, #fffdf9, #fdf4ff); }
+
+    .mini-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: #0f172a;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    .mini-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
 
     .mini-card-head {
       display: flex;
@@ -1700,21 +1814,23 @@
       }
 
       .card-hero {
-        grid-template-columns: 94px 1fr;
+        grid-template-columns: 1fr;
         gap: 10px;
       }
 
       .scene-box {
-        min-height: 112px;
-      }
-
-      .scene-box svg {
-        height: 84px;
+        min-height: auto;
       }
 
       .scene-caption {
         font-size: 10px;
         padding: 4px;
+      }
+
+      .mrz-strip {
+        font-size: 8.5px;
+        letter-spacing: 0.2px;
+        padding: 5px 7px;
       }
 
       .school-name {
@@ -2072,8 +2188,9 @@
     </div>
   </div>
 
-  <!-- 引入全量 2,952 所教育部普通高校静态库 -->
+  <!-- 引入全量 2,952 所教育部普通高校静态库 & 像素画引擎 -->
   <script src="./schools-data.js"></script>
+  <script src="./pixel-art.js"></script>
   <script>
     (function () {
       'use strict';
@@ -3619,16 +3736,41 @@
         document.getElementById('packFooterTag').textContent = active.footerTag;
       }
 
+      function hydratePixelCanvases(rootEl, cardMap) {
+        if (!rootEl || !window.CollegePixelArt) return;
+        rootEl.querySelectorAll('canvas[data-pixel-uid]').forEach(cvs => {
+          const uid = cvs.dataset.pixelUid;
+          const card = cardMap.get(uid);
+          if (card) {
+            window.CollegePixelArt.renderSceneToCanvas(cvs, card);
+          }
+        });
+      }
+
       function buildCardHtml(card) {
         const sceneTitleMap = {
-          tech: '机房 / 算法实训',
-          med: '医学院 / 临床值班',
-          lab: '实验室 / 跑胶反应釜',
+          tech: '电脑桌 / 算法实训',
+          med: '医院 / 临床值班台',
+          lab: '实验室 / 通风橱',
+          agri: '温室农田 / 科研基地',
+          arch: '通宵制图室 / 建筑模型',
+          law: '模拟法庭 / 正义天平',
+          fin: 'K线行情 / 经管分析',
           biz: '经管法 / 模拟法庭',
-          arts: '图书馆 / 文史手札',
-          civil: '制图室 / 工程测绘',
-          voc: '实训车间 / 定向工坊'
+          arts: '图书馆 / 书山题海',
+          art: '画室工坊 / 调色盘',
+          sport: '塑胶跑道 / 运动操场',
+          civil: '施工现场 / 黄色安全帽',
+          rail: '高铁站台 / 动车调度',
+          power: '高压铁塔 / 电网实训',
+          aero: '飞机机库 / 航空维护',
+          voc: '实训车间 / 机械臂'
         };
+
+        const mode = window.CollegePixelArt ? window.CollegePixelArt.resolveSceneMode(card) : card.scene;
+        let sceneCaption = sceneTitleMap[mode] || sceneTitleMap[card.scene] || '校园生活';
+        if (card.stats && card.stats.hair <= 25) sceneCaption += ' · 锃亮反光';
+        else if (card.stats && card.stats.sleep <= 32) sceneCaption += ' · 深夜爆肝';
 
         const traitsHtml = card.traits.map(t =>
           `<span class="trait-chip ${t.type}">${escapeHtml(t.text)}</span>`
@@ -3654,6 +3796,7 @@
         const majorGradeHtml = card.majorGrade
           ? `<span class="major-grade-pill major-grade-${gradeClsMap[card.majorGrade] || 'B'}">软科 ${escapeHtml(card.majorGrade)}</span>`
           : '';
+        const mrzLines = window.CollegePixelArt ? window.CollegePixelArt.makeMrzLines(card) : ['', ''];
 
         return `
           <div class="archive-card" data-rarity="${card.rarity}" data-card-uid="${card.uid}">
@@ -3670,8 +3813,10 @@
 
             <div class="card-hero">
               <div class="scene-box">
-                ${renderSceneSvg(card.scene, card.rarity)}
-                <div class="scene-caption">${sceneTitleMap[card.scene] || '校园生活'}</div>
+                <div class="scene-frame">
+                  <canvas class="pixel-scene-canvas" data-pixel-uid="${card.uid}" width="96" height="54"></canvas>
+                </div>
+                <div class="scene-caption">${escapeHtml(sceneCaption)}</div>
               </div>
               <div class="identity-box">
                 <div>
@@ -3722,6 +3867,11 @@
                 <button type="button" class="btn-pill btn-back-pack" data-back-pack="1">↑ 返回继续拆包</button>
               </div>
             </div>
+
+            <div class="mrz-strip" aria-hidden="true">
+              <div>${escapeHtml(mrzLines[0])}</div>
+              <div>${escapeHtml(mrzLines[1])}</div>
+            </div>
           </div>
         `;
       }
@@ -3739,6 +3889,7 @@
         emptyEl.style.display = 'none';
         box.style.display = 'block';
         box.innerHTML = buildCardHtml(card);
+        hydratePixelCanvases(box, new Map([[card.uid, card]]));
         bindCardTiltEffect(box.querySelector('.archive-card'));
       }
 
@@ -3811,8 +3962,12 @@
         }
 
         const visible = list.slice(0, collectionPageLimit);
+        const visMap = new Map(visible.map(c => [c.uid, c]));
         grid.innerHTML = visible.map(c => `
           <button type="button" class="mini-card" data-rarity="${c.rarity}" data-detail-uid="${c.uid}">
+            <div class="mini-thumb">
+              <canvas class="pixel-scene-canvas" data-pixel-uid="${c.uid}" width="96" height="54"></canvas>
+            </div>
             <div class="mini-card-head">
               <span class="rarity-pill rarity-${c.rarity}" style="font-size:10px;padding:2px 7px;">${c.rarity}</span>
               <span style="font-size:11px;font-weight:800;color:var(--ink-sub);">${c.fav ? '♥ ' : ''}${c.score}分</span>
@@ -3825,6 +3980,7 @@
             </div>
           </button>
         `).join('');
+        hydratePixelCanvases(grid, visMap);
 
         loadMoreWrap.style.display = list.length > collectionPageLimit ? 'block' : 'none';
       }
@@ -4043,6 +4199,7 @@
         if (!card) return;
         const body = document.getElementById('modalDetailBody');
         body.innerHTML = buildCardHtml(card);
+        hydratePixelCanvases(body, new Map([[card.uid, card]]));
         bindCardTiltEffect(body.querySelector('.archive-card'));
         openModal('modalDetail');
       }
@@ -4080,7 +4237,7 @@
 
       function renderCardShareCanvas(card) {
         const W = 900;
-        const H = 1260;
+        const H = 1420;
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
@@ -4094,22 +4251,25 @@
           UR: { border: '#db2777', accent: '#be185d', bgTop: '#fffdf9', bgBot: '#fdf2f8', fill: 'rgba(219, 39, 119, 0.28)' }
         }[card.rarity] || { border: '#475569', accent: '#334155', bgTop: '#faf7f0', bgBot: '#f3ede0', fill: 'rgba(100,116,139,0.25)' };
 
-        // 1. 外层纸质底背景
+        // 1. 外层纸质底背景与亚麻纹理
         const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
         bgGrad.addColorStop(0, rarityTheme.bgTop);
         bgGrad.addColorStop(1, rarityTheme.bgBot);
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // 淡淡装饰网格点
-        ctx.fillStyle = 'rgba(140, 120, 90, 0.12)';
-        for (let gx = 24; gx < W; gx += 32) {
-          for (let gy = 24; gy < H; gy += 32) {
+        ctx.fillStyle = 'rgba(140, 120, 90, 0.10)';
+        for (let gx = 24; gx < W; gx += 28) {
+          for (let gy = 24; gy < H; gy += 28) {
             ctx.fillRect(gx, gy, 2, 2);
           }
         }
 
-        // 2. 主卡片容器
+        // 2. 实体厚卡投影与边框
+        drawRoundRectPath(ctx, 40, 44, W - 72, H - 72, 28);
+        ctx.fillStyle = 'rgba(31, 35, 41, 0.14)';
+        ctx.fill();
+
         drawRoundRectPath(ctx, 36, 36, W - 72, H - 72, 28);
         ctx.fillStyle = '#fffdf8';
         ctx.fill();
@@ -4128,7 +4288,7 @@
         const fontMono = 'ui-monospace, Menlo, Consolas, monospace';
 
         // 3. 顶部栏：编号 + 稀有度 + 总分
-        drawRoundRectPath(ctx, 70, 78, 280, 40, 10);
+        drawRoundRectPath(ctx, 70, 74, 280, 40, 10);
         ctx.fillStyle = '#f6f2e9';
         ctx.fill();
         ctx.strokeStyle = '#dfd6c5';
@@ -4136,73 +4296,105 @@
         ctx.stroke();
         ctx.fillStyle = '#57606a';
         ctx.font = `700 18px ${fontMono}`;
-        ctx.fillText(`#${formatNumber(card.serial)} / 43,839,100`, 86, 104);
+        ctx.fillText(`#${formatNumber(card.serial)} / 43,839,100`, 86, 100);
 
-        // 总分胶囊
-        drawRoundRectPath(ctx, 704, 78, 126, 40, 10);
+        drawRoundRectPath(ctx, 704, 74, 126, 40, 10);
         ctx.fillStyle = '#1f2329';
         ctx.fill();
         ctx.fillStyle = '#fef3c7';
         ctx.font = `800 20px ${fontMono}`;
         ctx.textAlign = 'center';
-        ctx.fillText(`${card.score} 分`, 767, 105);
+        ctx.fillText(`${card.score} 分`, 767, 101);
 
-        // 稀有度胶囊
-        drawRoundRectPath(ctx, 540, 78, 148, 40, 20);
+        drawRoundRectPath(ctx, 540, 74, 148, 40, 20);
         ctx.fillStyle = rarityTheme.border;
         ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.font = `900 18px ${fontSans}`;
-        ctx.fillText(RARITY_LABEL[card.rarity], 614, 104);
+        ctx.fillText(RARITY_LABEL[card.rarity], 614, 100);
         ctx.textAlign = 'left';
 
-        // 4. 校名、梯队、软科标签与专业
-        let yCursor = 178;
+        // 4. 左侧 16:9 高清放大程序化像素画框 + 右侧校名与专业
+        const pixBoxX = 70;
+        const pixBoxY = 136;
+        const pixBoxW = 340;
+        const pixBoxH = 191;
+        drawRoundRectPath(ctx, pixBoxX - 3, pixBoxY - 3, pixBoxW + 6, pixBoxH + 6, 14);
+        ctx.fillStyle = '#3f382e';
+        ctx.fill();
+
+        if (window.CollegePixelArt) {
+          const off = document.createElement('canvas');
+          window.CollegePixelArt.renderSceneToCanvas(off, card);
+          ctx.save();
+          drawRoundRectPath(ctx, pixBoxX, pixBoxY, pixBoxW, pixBoxH, 11);
+          ctx.clip();
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(off, pixBoxX, pixBoxY, pixBoxW, pixBoxH);
+          ctx.imageSmoothingEnabled = true;
+          // 玻璃反光斜角
+          const gGrad = ctx.createLinearGradient(pixBoxX, pixBoxY, pixBoxX + 180, pixBoxY + 120);
+          gGrad.addColorStop(0, 'rgba(255,255,255,0.16)');
+          gGrad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = gGrad;
+          ctx.fillRect(pixBoxX, pixBoxY, pixBoxW, pixBoxH);
+          ctx.restore();
+        }
+
+        // 右侧校名与专业
+        const infoX = 434;
+        const infoMaxW = W - 70 - infoX;
+        let ryCursor = 166;
         ctx.fillStyle = '#1f2329';
-        let schoolFontSize = card.school.length > 12 ? 32 : 40;
+        const schoolFontSize = card.school.length > 10 ? 28 : 34;
         ctx.font = `900 ${schoolFontSize}px ${fontSans}`;
-        const schoolLines = wrapCanvasText(ctx, card.school, 750);
-        schoolLines.slice(0, 2).forEach(ln => {
-          ctx.fillText(ln, 70, yCursor);
-          yCursor += schoolFontSize + 10;
+        const schoolLines = wrapCanvasText(ctx, card.school, infoMaxW).slice(0, 2);
+        schoolLines.forEach(ln => {
+          ctx.fillText(ln, infoX, ryCursor);
+          ryCursor += schoolFontSize + 8;
         });
 
-        // 梯队 + 软科标签行
-        ctx.font = `800 18px ${fontSans}`;
+        ctx.font = `800 15px ${fontSans}`;
         const tText = card.tier || '';
-        const tW = ctx.measureText(tText).width + 24;
-        drawRoundRectPath(ctx, 70, yCursor - 22, tW, 32, 8);
+        const tW = Math.min(infoMaxW, ctx.measureText(tText).width + 20);
+        drawRoundRectPath(ctx, infoX, ryCursor - 18, tW, 28, 7);
         ctx.fillStyle = '#fef3c7';
         ctx.fill();
         ctx.strokeStyle = '#fcd34d';
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.fillStyle = '#92400e';
-        ctx.fillText(tText, 82, yCursor);
+        ctx.fillText(tText, infoX + 10, ryCursor + 1);
 
         if (card.rkTag) {
-          const rx = 70 + tW + 12;
-          const rW = ctx.measureText(card.rkTag).width + 24;
-          drawRoundRectPath(ctx, rx, yCursor - 22, rW, 32, 8);
+          const rW = ctx.measureText(card.rkTag).width + 20;
+          const sameLine = tW + 8 + rW <= infoMaxW;
+          const rx = sameLine ? infoX + tW + 8 : infoX;
+          const ryy = sameLine ? ryCursor : ryCursor + 34;
+          drawRoundRectPath(ctx, rx, ryy - 18, rW, 28, 7);
           ctx.fillStyle = '#eff6ff';
           ctx.fill();
           ctx.strokeStyle = '#bfdbfe';
           ctx.stroke();
           ctx.fillStyle = '#1d4ed8';
-          ctx.fillText(card.rkTag, rx + 12, yCursor);
+          ctx.fillText(card.rkTag, rx + 10, ryy + 1);
+          if (!sameLine) ryCursor += 34;
         }
-        yCursor += 42;
+        ryCursor += 38;
 
-        // 专业名称 + 软科评级
         ctx.fillStyle = '#1e293b';
-        ctx.font = `800 26px ${fontSans}`;
+        ctx.font = `800 22px ${fontSans}`;
         const majorLine = `${card.major}${card.majorGrade ? ' · 软科 ' + card.majorGrade : ''}`;
-        ctx.fillText(majorLine, 70, yCursor);
-        yCursor += 28;
+        const majorLines = wrapCanvasText(ctx, majorLine, infoMaxW).slice(0, 2);
+        majorLines.forEach(ml => {
+          ctx.fillText(ml, infoX, ryCursor);
+          ryCursor += 28;
+        });
         ctx.fillStyle = '#57606a';
-        ctx.font = `600 18px ${fontSans}`;
-        ctx.fillText(card.category, 70, yCursor);
-        yCursor += 26;
+        ctx.font = `600 16px ${fontSans}`;
+        ctx.fillText(card.category, infoX, ryCursor);
+
+        let yCursor = Math.max(pixBoxY + pixBoxH + 22, ryCursor + 20);
 
         // 5. 学历与年级状态双栏
         const boxW = (W - 140 - 18) / 2;
@@ -4252,9 +4444,9 @@
         wishLines.forEach((wl, idx) => {
           ctx.fillText(wl, 92, yCursor + 58 + idx * 28);
         });
-        yCursor += wishBoxH + 24;
+        yCursor += wishBoxH + 22;
 
-        // 7. 左侧雷达图 + 右侧六维数值条
+        // 7. 左侧雷达图 + 右侧词条与六维数值条
         const radarPanelX = 70;
         const radarPanelY = yCursor;
         const radarPanelW = 340;
@@ -4315,7 +4507,6 @@
         });
         ctx.textAlign = 'left';
 
-        // 右侧六维条 + 词条
         const rightX = 434;
         const rightW = W - 70 - rightX;
         let ry = radarPanelY + 8;
@@ -4368,14 +4559,28 @@
           ctx.fill();
         });
 
-        // 8. 底部模拟排名与分享水印
+        // 8. 全国模拟排名栏 + 学籍 MRZ 机读码 + 底部水印
         const overall = calcNationalRank(card.score);
-        drawRoundRectPath(ctx, 70, H - 178, W - 140, 62, 12);
+        drawRoundRectPath(ctx, 70, H - 270, W - 140, 62, 12);
         ctx.fillStyle = '#1f2937';
         ctx.fill();
         ctx.fillStyle = '#fde68a';
         ctx.font = `800 20px ${fontSans}`;
-        ctx.fillText(`🏆 超越全国 ${overall.pct}% 在校大学生 · 模拟第 ${formatNumber(overall.rank)} 名`, 92, H - 140);
+        ctx.fillText(`🏆 超越全国 ${overall.pct}% 在校大学生 · 模拟第 ${formatNumber(overall.rank)} 名`, 92, H - 232);
+
+        if (window.CollegePixelArt) {
+          const mrz = window.CollegePixelArt.makeMrzLines(card);
+          drawRoundRectPath(ctx, 70, H - 192, W - 140, 70, 10);
+          ctx.fillStyle = '#ece4d4';
+          ctx.fill();
+          ctx.strokeStyle = '#d6ccb8';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#57606a';
+          ctx.font = `700 18px ${fontMono}`;
+          ctx.fillText(mrz[0], 92, H - 160);
+          ctx.fillText(mrz[1], 92, H - 134);
+        }
 
         ctx.fillStyle = '#8b949e';
         ctx.font = `700 17px ${fontSans}`;
