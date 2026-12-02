@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>4384万分之一 · 中国高校与专业档案卡</title>
   <style>
     /* =========================================================
@@ -62,7 +62,8 @@
         radial-gradient(rgba(140, 120, 90, 0.08) 1px, transparent 1px),
         linear-gradient(180deg, #faf7f0 0%, #f3ede0 100%);
       background-size: 20px 20px, 100% 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
+      touch-action: manipulation;
     }
 
     button, input, select {
@@ -1507,6 +1508,296 @@
       color: var(--ink-muted);
       line-height: 1.6;
     }
+
+    .card-actions-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-back-pack {
+      display: none;
+    }
+
+    .share-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .share-preview-img {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      border-radius: 14px;
+      border: 1.5px solid var(--line-strong);
+      box-shadow: var(--shadow-md);
+      display: block;
+    }
+
+    /* =========================================================
+       移动端竖屏响应式适配（手机自动适配为 App 式底栏与紧凑卡面）
+       ========================================================= */
+    @media (max-width: 900px) {
+      .btn-back-pack {
+        display: inline-flex;
+      }
+      .result-column {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell {
+        padding: 10px 10px calc(86px + env(safe-area-inset-bottom));
+      }
+
+      .topbar {
+        padding: 10px 12px;
+        border-radius: 14px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 10px;
+        width: 100%;
+      }
+
+      .brand-badge {
+        width: 42px;
+        height: 42px;
+        font-size: 10px;
+        border-radius: 10px;
+      }
+
+      .brand-title {
+        font-size: 16px;
+        gap: 6px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .status-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .level-box {
+        min-width: 0;
+        padding: 5px 9px;
+      }
+
+      .pack-counter {
+        padding: 5px 8px;
+        font-size: 12px;
+        gap: 6px;
+        justify-self: end;
+      }
+
+      #btnOpenProb, #btnOpenSettings {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      /* 底部固定 App 导航栏 */
+      .nav-tabs {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        margin: 0;
+        padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+        background: rgba(255, 253, 248, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line-soft);
+        box-shadow: 0 -4px 16px rgba(31, 35, 41, 0.08);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .nav-tab {
+        justify-content: center;
+        padding: 8px 4px;
+        font-size: 12px;
+        border-radius: 10px;
+        min-height: 42px;
+        gap: 4px;
+      }
+
+      .tab-badge {
+        font-size: 10px;
+        padding: 1px 5px;
+      }
+
+      .pack-column {
+        padding: 13px;
+        border-radius: 16px;
+      }
+
+      .section-head {
+        flex-wrap: wrap;
+      }
+
+      .pack-option {
+        padding: 8px;
+      }
+
+      .pack-3d {
+        width: 212px;
+        height: 278px;
+      }
+
+      .pack-emblem {
+        width: 74px;
+        height: 74px;
+      }
+
+      .pack-title-main {
+        font-size: 17px;
+      }
+
+      .pack-subtitle {
+        font-size: 11px;
+      }
+
+      .draw-actions {
+        margin-top: 12px;
+        gap: 8px;
+      }
+
+      .btn-draw {
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+
+      .empty-placeholder {
+        min-height: 220px;
+        padding: 18px 14px;
+      }
+
+      .archive-card {
+        padding: 13px 13px 15px;
+        border-radius: 16px;
+      }
+
+      .card-top-bar {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .card-serial {
+        font-size: 11px;
+      }
+
+      .card-hero {
+        grid-template-columns: 94px 1fr;
+        gap: 10px;
+      }
+
+      .scene-box {
+        min-height: 112px;
+      }
+
+      .scene-box svg {
+        height: 84px;
+      }
+
+      .scene-caption {
+        font-size: 10px;
+        padding: 4px;
+      }
+
+      .school-name {
+        font-size: 17px;
+      }
+
+      .major-name {
+        font-size: 13px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .radar-panel svg {
+        width: 196px;
+        height: 180px;
+      }
+
+      .card-actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .card-actions-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+
+      .card-actions-btns .btn-back-pack {
+        grid-column: 1 / -1;
+      }
+
+      .panel-card {
+        padding: 13px;
+        border-radius: 16px;
+      }
+
+      .filter-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-backdrop {
+        padding: 10px;
+      }
+
+      .modal-box {
+        padding: 14px;
+        border-radius: 16px;
+        max-height: 86dvh;
+      }
+
+      .modal-head {
+        position: sticky;
+        top: -14px;
+        background: var(--bg-card);
+        z-index: 6;
+        padding-top: 6px;
+        margin-top: -6px;
+      }
+
+      .toast-stack {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        left: 12px;
+        right: 12px;
+        align-items: center;
+      }
+
+      .toast-item {
+        max-width: 100%;
+        width: 100%;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1689,7 +1980,12 @@
     </section>
 
     <footer class="notice-foot">
-      注：学历大盘人数比例（专科 40.29% · 本科 49.90% · 硕士 8.09% · 博士 1.72%）参照教育部《2025年全国教育事业发展统计公报》；内置 <strong>100 所教育部备案真实高校</strong>与 <strong>83 个教育部标准专业目录专业</strong>，院校分与专业评级参考 <strong>2026 软科中国大学排名及专业评级体系</strong>，数据保存在浏览器本地 <code>localStorage</code>。
+      <div>注：学历大盘人数比例（专科 40.29% · 本科 49.90% · 硕士 8.09% · 博士 1.72%）参照教育部《2025年全国教育事业发展统计公报》；全量收录 <strong>2,952 所教育部备案普通高校</strong>（基于 MIT 开源项目 <code>roy-tian/cn-universities</code> 融合 2026 软科排名与 83 个标准专业目录），数据保存在浏览器本地 <code>localStorage</code>。</div>
+      <div style="margin-top:6px;font-weight:700;color:var(--ink-sub);">
+        作者：<a href="https://github.com/Mr5h1t" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);text-decoration:none;border-bottom:1px dashed var(--accent);">GitHub @Mr5h1t</a>
+        ·
+        <a href="https://github.com/Mr5h1t/china-college-cards" target="_blank" rel="noopener noreferrer" style="color:var(--ink-sub);text-decoration:none;">项目源码仓库</a>
+      </div>
     </footer>
   </div>
 
@@ -1757,6 +2053,27 @@
     </div>
   </div>
 
+  <!-- 弹窗：保存高清分享图 -->
+  <div class="modal-backdrop" id="modalShare">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h3 class="modal-title">保存高清档案分享图</h3>
+        <button type="button" class="modal-close" data-close-modal="modalShare">✕</button>
+      </div>
+      <div class="share-preview-wrap">
+        <img id="sharePreviewImg" class="share-preview-img" alt="高校档案卡片分享图预览" />
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;">
+          <a id="btnDownloadShare" class="btn-pill primary" download="college-card.png" style="text-decoration:none;flex:1;min-width:160px;">⬇ 下载 PNG 分享图</a>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--ink-sub);text-align:center;">
+          手机端可直接<strong>长按上方图片</strong>保存到相册分享给好友
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入全量 2,952 所教育部普通高校静态库 -->
+  <script src="./schools-data.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1806,30 +2123,30 @@
       /**
        * 【在校生基础包】Lv.1 精确联合概率矩阵（总计 100.00%）
        * 学历边缘分布：专科 40.29% / 本科 49.90% / 硕士 8.09% / 博士 1.72%
-       * 稀有度边缘分布：N 54.00% / R 34.00% / SR 9.00% / SSR 2.50% / UR 0.50%
+       * 稀有度边缘分布：N 54.00% / R 34.00% / SR 10.35% / SSR 1.50% / UR 0.15%
        */
       const BASE_JOINT_MATRIX = [
         { degree: '专科', rarity: 'N', tierKey: 'vocational_normal', weight: 35.00, desc: '普通高职/专科常规专业' },
-        { degree: '专科', rarity: 'R', tierKey: 'vocational_top', weight: 5.00, desc: '双高计划专科王牌专业' },
-        { degree: '专科', rarity: 'SR', tierKey: 'vocational_ace', weight: 0.29, desc: '国赛技能获奖/顶流就业高职' },
+        { degree: '专科', rarity: 'R', tierKey: 'vocational_top', weight: 5.00, desc: '双高/行业骨干高职专科' },
+        { degree: '专科', rarity: 'SR', tierKey: 'vocational_ace', weight: 0.29, desc: '顶流双高专科王牌专业' },
 
-        { degree: '本科', rarity: 'N', tierKey: 'undergrad_private', weight: 19.00, desc: '民办/普通二本或应用型本科' },
+        { degree: '本科', rarity: 'N', tierKey: 'undergrad_private', weight: 19.00, desc: '民办/职业本科/公办普通本科' },
         { degree: '本科', rarity: 'R', tierKey: 'undergrad_public', weight: 24.00, desc: '公办一本/省重点本科' },
-        { degree: '本科', rarity: 'SR', tierKey: 'undergrad_211', weight: 5.20, desc: '211 / 双一流本科或双非拔尖班' },
-        { degree: '本科', rarity: 'SSR', tierKey: 'undergrad_985', weight: 1.55, desc: '985 本科 / 强基实验班' },
-        { degree: '本科', rarity: 'UR', tierKey: 'undergrad_c9', weight: 0.15, desc: 'C9 / 清北复交浙科王牌本科' },
+        { degree: '本科', rarity: 'SR', tierKey: 'undergrad_211', weight: 5.95, desc: '211 / 双一流建设高校本科' },
+        { degree: '本科', rarity: 'SSR', tierKey: 'undergrad_985', weight: 0.90, desc: '985 重点高校本科' },
+        { degree: '本科', rarity: 'UR', tierKey: 'undergrad_c9', weight: 0.05, desc: 'C9 顶尖名校本科' },
 
-        { degree: '硕士', rarity: 'R', tierKey: 'master_normal', weight: 5.00, desc: '双非普通硕士' },
-        { degree: '硕士', rarity: 'SR', tierKey: 'master_211', weight: 2.40, desc: '211 / 双一流硕士' },
-        { degree: '硕士', rarity: 'SSR', tierKey: 'master_985', weight: 0.59, desc: '985 硕士 / 大专跨考逆袭神卡' },
-        { degree: '硕士', rarity: 'UR', tierKey: 'master_c9', weight: 0.10, desc: 'C9 / 清北顶会王牌硕士' },
+        { degree: '硕士', rarity: 'R', tierKey: 'master_normal', weight: 5.00, desc: '公办一本/双非硕士' },
+        { degree: '硕士', rarity: 'SR', tierKey: 'master_211', weight: 2.66, desc: '211 / 双一流硕士' },
+        { degree: '硕士', rarity: 'SSR', tierKey: 'master_985', weight: 0.40, desc: '985 硕士 / 逆袭神卡' },
+        { degree: '硕士', rarity: 'UR', tierKey: 'master_c9', weight: 0.03, desc: 'C9 顶尖名校硕士' },
 
-        { degree: '博士', rarity: 'SR', tierKey: 'phd_normal', weight: 1.11, desc: '普通高校博士（含延毕风险）' },
-        { degree: '博士', rarity: 'SSR', tierKey: 'phd_985_211', weight: 0.36, desc: '211 / 985 博士研究生' },
-        { degree: '博士', rarity: 'UR', tierKey: 'phd_c9', weight: 0.25, desc: 'C9 / 清北顶刊博士 / 天选之卡' }
+        { degree: '博士', rarity: 'SR', tierKey: 'phd_normal', weight: 1.45, desc: '普通重点高校博士' },
+        { degree: '博士', rarity: 'SSR', tierKey: 'phd_985_211', weight: 0.20, desc: '211 / 985 博士研究生' },
+        { degree: '博士', rarity: 'UR', tierKey: 'phd_c9', weight: 0.07, desc: 'C9 顶尖名校博士 / 天选之卡' }
       ];
 
-      // 四大主题卡包配置
+      // 四大主题卡包配置（收敛 UR 掉率以提升稀缺成就感）
       const PACK_CONFIGS = {
         base: {
           id: 'base',
@@ -1855,9 +2172,9 @@
             { degree: '专科', rarity: 'SR', tierKey: 'vocational_ace', weight: 0.50 },
             { degree: '本科', rarity: 'N', tierKey: 'undergrad_private', weight: 21.00 },
             { degree: '本科', rarity: 'R', tierKey: 'undergrad_public', weight: 28.00 },
-            { degree: '本科', rarity: 'SR', tierKey: 'undergrad_211', weight: 8.50 },
-            { degree: '本科', rarity: 'SSR', tierKey: 'undergrad_985', weight: 2.60 },
-            { degree: '本科', rarity: 'UR', tierKey: 'undergrad_c9', weight: 0.40 }
+            { degree: '本科', rarity: 'SR', tierKey: 'undergrad_211', weight: 9.52 },
+            { degree: '本科', rarity: 'SSR', tierKey: 'undergrad_985', weight: 1.80 },
+            { degree: '本科', rarity: 'UR', tierKey: 'undergrad_c9', weight: 0.18 }
           ]
         },
         kaoyan: {
@@ -1869,10 +2186,10 @@
           footerTag: 'POSTGRADUATE · SPRINT',
           emblemType: 'book',
           matrix: [
-            { degree: '硕士', rarity: 'R', tierKey: 'master_normal', weight: 52.00 },
-            { degree: '硕士', rarity: 'SR', tierKey: 'master_211', weight: 34.00 },
-            { degree: '硕士', rarity: 'SSR', tierKey: 'master_985', weight: 11.50 },
-            { degree: '硕士', rarity: 'UR', tierKey: 'master_c9', weight: 2.50 }
+            { degree: '硕士', rarity: 'R', tierKey: 'master_normal', weight: 54.00 },
+            { degree: '硕士', rarity: 'SR', tierKey: 'master_211', weight: 37.20 },
+            { degree: '硕士', rarity: 'SSR', tierKey: 'master_985', weight: 8.00 },
+            { degree: '硕士', rarity: 'UR', tierKey: 'master_c9', weight: 0.80 }
           ]
         },
         research: {
@@ -1884,136 +2201,57 @@
           footerTag: 'ACADEMIC · LAB EDITION',
           emblemType: 'flask',
           matrix: [
-            { degree: '硕士', rarity: 'R', tierKey: 'master_normal', weight: 14.00 },
-            { degree: '硕士', rarity: 'SR', tierKey: 'master_211', weight: 16.00 },
-            { degree: '硕士', rarity: 'SSR', tierKey: 'master_985', weight: 8.50 },
-            { degree: '硕士', rarity: 'UR', tierKey: 'master_c9', weight: 1.50 },
-            { degree: '博士', rarity: 'SR', tierKey: 'phd_normal', weight: 26.00 },
-            { degree: '博士', rarity: 'SSR', tierKey: 'phd_985_211', weight: 25.00 },
-            { degree: '博士', rarity: 'UR', tierKey: 'phd_c9', weight: 9.00 }
+            { degree: '硕士', rarity: 'R', tierKey: 'master_normal', weight: 16.00 },
+            { degree: '硕士', rarity: 'SR', tierKey: 'master_211', weight: 17.50 },
+            { degree: '硕士', rarity: 'SSR', tierKey: 'master_985', weight: 5.50 },
+            { degree: '硕士', rarity: 'UR', tierKey: 'master_c9', weight: 1.00 },
+            { degree: '博士', rarity: 'SR', tierKey: 'phd_normal', weight: 36.00 },
+            { degree: '博士', rarity: 'SSR', tierKey: 'phd_985_211', weight: 22.00 },
+            { degree: '博士', rarity: 'UR', tierKey: 'phd_c9', weight: 2.00 }
           ]
         }
       };
 
       /* =========================================================
-         二、真实中国高校词库（100所教育部备案高校）与标准专业目录（83个）
+         二、全量 2,952 所教育部备案普通高校解码与标准专业目录（83个）
          ========================================================= */
-      const SCHOOLS_DB = {
-        c9: [
-          { name: '清华大学', city: '北京', tier: 'C9 · 顶尖名校', rkTag: '软科主榜 #1', schoolScore: 100, aPlusMajors: ['计算机科学与技术', '软件工程', '人工智能', '集成电路设计与集成系统', '电气工程及其自动化', '自动化', '建筑学', '数学与应用数学', '物理学', '机械设计制造及其自动化', '材料科学与工程', '环境工程'], excludeMajors: ['口腔医学', '护理学', '中医学'] },
-          { name: '北京大学', city: '北京', tier: 'C9 · 顶尖名校', rkTag: '软科主榜 #2', schoolScore: 99, aPlusMajors: ['数学与应用数学', '物理学', '应用化学', '生物科学', '计算机科学与技术', '人工智能', '临床医学', '口腔医学', '法学', '金融学', '经济学', '汉语言文学', '历史学', '哲学', '心理学'], excludeScenes: ['civil'], excludeMajors: ['机械设计制造及其自动化', '车辆工程', '电气工程及其自动化', '化学工程与工艺', '飞行器设计与工程'] },
-          { name: '浙江大学', city: '杭州', tier: 'C9 · 985', rkTag: '软科主榜 #3', schoolScore: 97, aPlusMajors: ['计算机科学与技术', '软件工程', '人工智能', '电气工程及其自动化', '自动化', '控制', '临床医学', '机械设计制造及其自动化', '食品科学与工程', '药学'] },
-          { name: '上海交通大学', city: '上海', tier: 'C9 · 985', rkTag: '软科主榜 #4', schoolScore: 97, aPlusMajors: ['计算机科学与技术', '软件工程', '人工智能', '电子信息工程', '机械设计制造及其自动化', '临床医学', '口腔医学', '生物医学工程', '金融学'] },
-          { name: '复旦大学', city: '上海', tier: 'C9 · 985', rkTag: '软科主榜 #5', schoolScore: 96, aPlusMajors: ['数学与应用数学', '物理学', '临床医学', '药学', '新闻学', '传播学', '经济学', '金融学', '汉语言文学', '历史学', '哲学', '集成电路设计与集成系统'], excludeScenes: ['civil'], excludeMajors: ['机械设计制造及其自动化', '车辆工程', '电气工程及其自动化', '化学工程与工艺', '飞行器设计与工程'] },
-          { name: '南京大学', city: '南京', tier: 'C9 · 985', rkTag: '软科主榜 #6', schoolScore: 95, aPlusMajors: ['物理学', '数学与应用数学', '应用化学', '计算机科学与技术', '软件工程', '人工智能', '汉语言文学', '历史学', '哲学', '环境工程'], excludeScenes: ['civil'], excludeMajors: ['机械设计制造及其自动化', '车辆工程', '电气工程及其自动化', '化学工程与工艺', '飞行器设计与工程'] },
-          { name: '中国科学技术大学', city: '合肥', tier: 'C9 · 985', rkTag: '软科主榜 #7', schoolScore: 95, aPlusMajors: ['物理学', '数学与应用数学', '应用化学', '计算机科学与技术', '人工智能', '网络空间安全', '材料科学与工程', '统计学'], allowedScenes: ['tech', 'lab', 'biz'], excludeMajors: ['法学', '行政管理', '土木工程', '财务管理'] },
-          { name: '哈尔滨工业大学', city: '哈尔滨', tier: 'C9 · 985', rkTag: '软科主榜 #12', schoolScore: 91, aPlusMajors: ['飞行器设计与工程', '机械设计制造及其自动化', '机器人工程', '自动化', '计算机科学与技术', '软件工程', '土木工程', '材料科学与工程', '环境工程'], excludeScenes: ['med'] },
-          { name: '西安交通大学', city: '西安', tier: 'C9 · 985', rkTag: '软科主榜 #10', schoolScore: 92, aPlusMajors: ['电气工程及其自动化', '能源与动力工程', '机械设计制造及其自动化', '自动化', '计算机科学与技术', '工商管理', '临床医学'] }
-        ],
-        s985: [
-          { name: '武汉大学', city: '武汉', tier: '985 · 双一流', rkTag: '软科主榜 #8', schoolScore: 93, aPlusMajors: ['法学', '口腔医学', '水利水电工程', '新闻学', '传播学', '汉语言文学', '计算机科学与技术', '网络空间安全'] },
-          { name: '华中科技大学', city: '武汉', tier: '985 · 双一流', rkTag: '软科主榜 #9', schoolScore: 93, aPlusMajors: ['机械设计制造及其自动化', '电气工程及其自动化', '光电', '临床医学', '新闻学', '计算机科学与技术', '人工智能', '生物医学工程'] },
-          { name: '中山大学', city: '广州', tier: '985 · 双一流', rkTag: '软科主榜 #13', schoolScore: 90, aPlusMajors: ['临床医学', '口腔医学', '药学', '工商管理', '生态', '汉语言文学', '哲学', '数学与应用数学'] },
-          { name: '四川大学', city: '成都', tier: '985 · 双一流', rkTag: '软科主榜 #16', schoolScore: 89, aPlusMajors: ['口腔医学', '临床医学', '高分子材料与工程', '化学工程与工艺', '汉语言文学', '护理学'] },
-          { name: '同济大学', city: '上海', tier: '985 · 双一流', rkTag: '软科主榜 #18', schoolScore: 89, aPlusMajors: ['土木工程', '建筑学', '城乡规划', '车辆工程', '环境工程', '人工智能', '交通运输'] },
-          { name: '北京航空航天大学', city: '北京', tier: '985 · 双一流', rkTag: '软科主榜 #11', schoolScore: 91, aPlusMajors: ['飞行器设计与工程', '软件工程', '计算机科学与技术', '人工智能', '自动化', '材料科学与工程'], excludeScenes: ['med', 'civil'] },
-          { name: '厦门大学', city: '厦门', tier: '985 · 双一流', rkTag: '软科主榜 #25', schoolScore: 86, aPlusMajors: ['会计学', '金融学', '经济学', '统计学', '财政学', '应用化学', '新闻学'] },
-          { name: '中国人民大学', city: '北京', tier: '985 · 双一流', rkTag: '软科主榜 #17', schoolScore: 90, aPlusMajors: ['法学', '金融学', '经济学', '财政学', '统计学', '新闻学', '传播学', '工商管理', '行政管理', '哲学'], allowedMajors: ['法学', '金融学', '经济学', '国际经济与贸易', '会计学', '财务管理', '工商管理', '财政学', '统计学', '行政管理', '汉语言文学', '新闻学', '传播学', '历史学', '哲学', '英语', '心理学', '计算机科学与技术', '人工智能', '数据科学与大数据技术'] },
-          { name: '南开大学', city: '天津', tier: '985 · 双一流', rkTag: '软科主榜 #21', schoolScore: 88, aPlusMajors: ['数学与应用数学', '应用化学', '金融学', '经济学', '历史学', '工商管理'], excludeScenes: ['civil'] },
-          { name: '天津大学', city: '天津', tier: '985 · 双一流', rkTag: '软科主榜 #20', schoolScore: 88, aPlusMajors: ['化学工程与工艺', '建筑学', '城乡规划', '工程管理', '机械设计制造及其自动化', '电气工程及其自动化'], excludeMajors: ['口腔医学', '中医学', '护理学'] },
-          { name: '东南大学', city: '南京', tier: '985 · 双一流', rkTag: '软科主榜 #15', schoolScore: 90, aPlusMajors: ['建筑学', '城乡规划', '土木工程', '交通运输', '电子信息工程', '通信工程', '生物医学工程'] },
-          { name: '北京理工大学', city: '北京', tier: '985 · 双一流', rkTag: '软科主榜 #14', schoolScore: 90, aPlusMajors: ['车辆工程', '自动化', '计算机科学与技术', '人工智能', '电子信息工程', '通信工程'], excludeScenes: ['med', 'civil'] },
-          { name: '中南大学', city: '长沙', tier: '985 · 双一流', rkTag: '软科主榜 #27', schoolScore: 86, aPlusMajors: ['临床医学', '麻醉学', '护理学', '材料科学与工程', '土木工程', '交通运输'] },
-          { name: '电子科技大学', city: '成都', tier: '985 · 双一流', rkTag: '软科主榜 #33', schoolScore: 85, aPlusMajors: ['电子信息工程', '通信工程', '集成电路设计与集成系统', '计算机科学与技术', '人工智能', '网络空间安全'], allowedScenes: ['tech', 'biz', 'lab'], excludeMajors: ['法学', '中医学', '药学'] },
-          { name: '华南理工大学', city: '广州', tier: '985 · 双一流', rkTag: '软科主榜 #32', schoolScore: 85, aPlusMajors: ['食品科学与工程', '建筑学', '化学工程与工艺', '高分子材料与工程', '电气工程及其自动化'], excludeMajors: ['口腔医学', '中医学'] },
-          { name: '山东大学', city: '济南', tier: '985 · 双一流', rkTag: '软科主榜 #22', schoolScore: 87, aPlusMajors: ['数学与应用数学', '汉语言文学', '临床医学', '口腔医学', '电气工程及其自动化'] },
-          { name: '吉林大学', city: '长春', tier: '985 · 双一流', rkTag: '软科主榜 #26', schoolScore: 86, aPlusMajors: ['车辆工程', '法学', '应用化学', '计算机科学与技术', '考古'] },
-          { name: '北京师范大学', city: '北京', tier: '985 · 师范顶尖', rkTag: '软科主榜 #19', schoolScore: 89, aPlusMajors: ['教育学', '心理学', '汉语言文学', '历史学', '数学与应用数学', '英语'], allowedScenes: ['arts', 'biz', 'tech', 'lab'], excludeMajors: ['机械设计制造及其自动化', '车辆工程', '电气工程及其自动化', '飞行器设计与工程', '化学工程与工艺'] }
-        ],
-        s211: [
-          { name: '苏州大学', city: '苏州', tier: '211 · 双一流', rkTag: '软科主榜 #45', schoolScore: 80, aPlusMajors: ['材料科学与工程', '药学', '临床医学', '法学', '汉语言文学'] },
-          { name: '武汉理工大学', city: '武汉', tier: '211 · 双一流', rkTag: '软科主榜 #48', schoolScore: 79, aPlusMajors: ['材料科学与工程', '车辆工程', '交通运输', '土木工程'], excludeScenes: ['med'] },
-          { name: '上海财经大学', city: '上海', tier: '211 · 财经名校', rkTag: '软科财经 #1', schoolScore: 84, aPlusMajors: ['金融学', '会计学', '财政学', '经济学', '统计学', '财务管理'], allowedMajors: ['金融学', '经济学', '国际经济与贸易', '会计学', '财务管理', '工商管理', '财政学', '统计学', '法学', '计算机科学与技术', '人工智能', '数据科学与大数据技术'] },
-          { name: '北京邮电大学', city: '北京', tier: '211 · 两电一邮', rkTag: '软科信息强校', schoolScore: 82, aPlusMajors: ['通信工程', '电子信息工程', '计算机科学与技术', '网络空间安全', '人工智能'], allowedScenes: ['tech', 'biz'] },
-          { name: '西南交通大学', city: '成都', tier: '211 · 双一流', rkTag: '软科百强 211', schoolScore: 78, aPlusMajors: ['交通运输', '土木工程', '机械设计制造及其自动化', '电气工程及其自动化'], excludeScenes: ['med'] },
-          { name: '中国政法大学', city: '北京', tier: '211 · 政法名校', rkTag: '软科政法 #1', schoolScore: 82, aPlusMajors: ['法学', '行政管理'], allowedScenes: ['biz', 'arts'] },
-          { name: '南京航空航天大学', city: '南京', tier: '211 · 双一流', rkTag: '软科主榜 #37', schoolScore: 83, aPlusMajors: ['飞行器设计与工程', '机械设计制造及其自动化', '电气工程及其自动化', '自动化'], excludeScenes: ['med'] },
-          { name: '西安电子科技大学', city: '西安', tier: '211 · 两电一邮', rkTag: '软科主榜 #39', schoolScore: 83, aPlusMajors: ['电子信息工程', '通信工程', '集成电路设计与集成系统', '网络空间安全', '计算机科学与技术'], allowedScenes: ['tech', 'biz'] },
-          { name: '暨南大学', city: '广州', tier: '211 · 双一流', rkTag: '软科百强 211', schoolScore: 78, aPlusMajors: ['新闻学', '传播学', '药学', '金融学', '会计学'] },
-          { name: '华东理工大学', city: '上海', tier: '211 · 双一流', rkTag: '软科主榜 #42', schoolScore: 81, aPlusMajors: ['化学工程与工艺', '生物工程', '药学', '高分子材料与工程'], excludeScenes: ['med', 'civil'] },
-          { name: '合肥工业大学', city: '合肥', tier: '211 · 双一流', rkTag: '软科百强 211', schoolScore: 77, aPlusMajors: ['车辆工程', '机械设计制造及其自动化', '电气工程及其自动化', '工程管理'], excludeScenes: ['med'] },
-          { name: '西南大学', city: '重庆', tier: '211 · 双一流', rkTag: '软科百强 211', schoolScore: 78, aPlusMajors: ['教育学', '心理学', '食品科学与工程'] , excludeScenes: ['med'] },
-          { name: '郑州大学', city: '郑州', tier: '211 · 双一流', rkTag: '软科主榜 #44', schoolScore: 80, aPlusMajors: ['化学工程与工艺', '临床医学', '材料科学与工程', '水利水电工程'] },
-          { name: '河海大学', city: '南京', tier: '211 · 双一流', rkTag: '软科百强 211', schoolScore: 78, aPlusMajors: ['水利水电工程', '土木工程', '环境工程'], excludeScenes: ['med'] },
-          { name: '北京交通大学', city: '北京', tier: '211 · 双一流', rkTag: '软科主榜 #41', schoolScore: 81, aPlusMajors: ['交通运输', '通信工程', '计算机科学与技术', '土木工程'], excludeScenes: ['med'] },
-          { name: '中南财经政法大学', city: '武汉', tier: '211 · 财经政法', rkTag: '软科财经前列', schoolScore: 79, aPlusMajors: ['法学', '财政学', '金融学', '会计学'], allowedScenes: ['biz', 'arts'] },
-          { name: '南京医科大学', city: '南京', tier: '双一流 · 医科名校', rkTag: '软科医药前列', schoolScore: 80, aPlusMajors: ['临床医学', '口腔医学', '医学影像学', '护理学'], allowedScenes: ['med'] },
-          { name: '华中农业大学', city: '武汉', tier: '211 · 双一流', rkTag: '软科主榜 #47', schoolScore: 79, aPlusMajors: ['食品科学与工程', '生物科学', '生物工程'], allowedScenes: ['lab', 'biz', 'tech'] }
-        ],
-        public_undergrad: [
-          { name: '深圳大学', city: '深圳', tier: '公办一本 · 双非领跑', rkTag: '软科主榜 #66', schoolScore: 75, aPlusMajors: ['计算机科学与技术', '电子信息工程', '建筑学', '传播学'] },
-          { name: '杭州电子科技大学', city: '杭州', tier: '公办一本 · 百强双非', rkTag: '软科主榜 #99', schoolScore: 70, aPlusMajors: ['电子信息工程', '计算机科学与技术', '软件工程', '会计学'], allowedScenes: ['tech', 'biz'] },
-          { name: '重庆邮电大学', city: '重庆', tier: '公办一本 · 信息强校', rkTag: '软科信息前列', schoolScore: 69, aPlusMajors: ['通信工程', '自动化', '计算机科学与技术'], allowedScenes: ['tech', 'biz'] },
-          { name: '南京邮电大学', city: '南京', tier: '双一流 · 省重点', rkTag: '软科百强区间', schoolScore: 71, aPlusMajors: ['通信工程', '电子信息工程', '集成电路设计与集成系统', '网络空间安全'], allowedScenes: ['tech', 'biz', 'lab'] },
-          { name: '江苏大学', city: '镇江', tier: '公办一本 · 百强双非', rkTag: '软科主榜 #81', schoolScore: 72, aPlusMajors: ['车辆工程', '机械设计制造及其自动化', '食品科学与工程'] },
-          { name: '浙江工业大学', city: '杭州', tier: '公办一本 · 百强双非', rkTag: '软科主榜 #68', schoolScore: 74, aPlusMajors: ['化学工程与工艺', '机械设计制造及其自动化', '药学', '自动化'], excludeScenes: ['med'] },
-          { name: '广东工业大学', city: '广州', tier: '公办一本 · 百强双非', rkTag: '软科主榜 #96', schoolScore: 70, aPlusMajors: ['自动化', '机械设计制造及其自动化', '化学工程与工艺'], excludeScenes: ['med'] },
-          { name: '昆明理工大学', city: '昆明', tier: '公办一本 · 省重点', rkTag: '软科主榜百强边', schoolScore: 68, aPlusMajors: ['材料科学与工程', '环境工程', '机械设计制造及其自动化'], excludeScenes: ['med'] },
-          { name: '燕山大学', city: '秦皇岛', tier: '公办一本 · 机械名校', rkTag: '软科主榜百强边', schoolScore: 69, aPlusMajors: ['机械设计制造及其自动化', '材料科学与工程', '自动化'], excludeScenes: ['med'] },
-          { name: '湘潭大学', city: '湘潭', tier: '双一流 · 省重点', rkTag: '软科百强区间', schoolScore: 70, aPlusMajors: ['数学与应用数学', '法学', '材料科学与工程'], excludeScenes: ['med'] },
-          { name: '青岛大学', city: '青岛', tier: '公办一本 · 省重点', rkTag: '软科主榜百强边', schoolScore: 69, aPlusMajors: ['临床医学', '纺织', '高分子材料与工程'] },
-          { name: '成都理工大学', city: '成都', tier: '双一流 · 省重点', rkTag: '软科双一流', schoolScore: 68, aPlusMajors: ['环境工程', '土木工程'], excludeScenes: ['med'] },
-          { name: '东北电力大学', city: '吉林', tier: '公办本科 · 电力强校', rkTag: '软科电力强校', schoolScore: 68, aPlusMajors: ['电气工程及其自动化', '能源与动力工程'], allowedScenes: ['tech', 'biz'] },
-          { name: '南京工业大学', city: '南京', tier: '公办一本 · 百强双非', rkTag: '软科主榜 #88', schoolScore: 71, aPlusMajors: ['化学工程与工艺', '材料科学与工程', '建筑学'], excludeScenes: ['med'] },
-          { name: '上海理工大学', city: '上海', tier: '公办一本 · 省重点', rkTag: '软科主榜百强边', schoolScore: 70, aPlusMajors: ['能源与动力工程', '机械设计制造及其自动化', '生物医学工程'], excludeScenes: ['med'] },
-          { name: '南方医科大学', city: '广州', tier: '公办一本 · 医学强校', rkTag: '软科医药前列', schoolScore: 74, aPlusMajors: ['临床医学', '护理学', '麻醉学', '生物医学工程'], allowedScenes: ['med'] },
-          { name: '浙江财经大学', city: '杭州', tier: '公办一本 · 财经强校', rkTag: '软科财经前列', schoolScore: 69, aPlusMajors: ['财政学', '会计学', '金融学'], allowedScenes: ['biz', 'arts'] },
-          { name: '福建师范大学', city: '福州', tier: '公办一本 · 百强双非', rkTag: '软科主榜 #90', schoolScore: 71, aPlusMajors: ['汉语言文学', '教育学', '心理学', '历史学'], allowedScenes: ['arts', 'biz', 'tech', 'lab'] }
-        ],
-        private_undergrad: [
-          { name: '深圳职业技术大学', city: '深圳', tier: '公办职业本科 · 职教顶流', rkTag: '软科职本 #1', schoolScore: 64, aPlusMajors: ['人工智能', '电子信息工程', '软件工程'], excludeScenes: ['med'] },
-          { name: '金华职业技术大学', city: '金华', tier: '公办职业本科 · 双高标杆', rkTag: '软科职本 #2', schoolScore: 62, aPlusMajors: ['护理学', '机械设计制造及其自动化'] },
-          { name: '重庆电子科技职业大学', city: '重庆', tier: '公办职业本科', rkTag: '软科职本 #3', schoolScore: 61, aPlusMajors: ['电子信息工程', '通信工程', '网络空间安全'], allowedScenes: ['tech', 'biz'] },
-          { name: '南京工业职业技术大学', city: '南京', tier: '公办职业本科', rkTag: '软科职本前列', schoolScore: 60, aPlusMajors: ['机械设计制造及其自动化', '自动化'], allowedScenes: ['tech', 'biz'] },
-          { name: '衡阳师范学院', city: '衡阳', tier: '公办普通本科', rkTag: '软科公办本科', schoolScore: 58, allowedScenes: ['arts', 'biz', 'tech'] },
-          { name: '安庆师范大学', city: '安庆', tier: '公办普通本科', rkTag: '软科公办本科', schoolScore: 59, allowedScenes: ['arts', 'biz', 'tech'] },
-          { name: '洛阳理工学院', city: '洛阳', tier: '公办普通本科', rkTag: '软科公办本科', schoolScore: 59, excludeScenes: ['med'] },
-          { name: '常熟理工学院', city: '苏州', tier: '公办普通本科', rkTag: '软科公办本科', schoolScore: 60, excludeScenes: ['med'] },
-          { name: '韶关学院', city: '韶关', tier: '公办普通本科', rkTag: '软科公办本科', schoolScore: 58 },
-          { name: '浙江树人学院', city: '杭州', tier: '民办本科 · 榜首名校', rkTag: '软科民办 #1', schoolScore: 56, excludeScenes: ['civil'] },
-          { name: '珠海科技学院', city: '珠海', tier: '民办本科 · 顶尖民办', rkTag: '软科民办 #3', schoolScore: 55, excludeScenes: ['med'] },
-          { name: '武昌首义学院', city: '武汉', tier: '民办本科', rkTag: '软科民办前列', schoolScore: 53, excludeScenes: ['med'] },
-          { name: '文华学院', city: '武汉', tier: '民办本科', rkTag: '软科民办前列', schoolScore: 53, excludeScenes: ['med'] },
-          { name: '四川传媒学院', city: '成都', tier: '民办本科', rkTag: '软科民办传媒', schoolScore: 52, allowedScenes: ['arts', 'biz', 'tech'] },
-          { name: '广州南方学院', city: '广州', tier: '民办本科', rkTag: '软科民办前列', schoolScore: 54, excludeScenes: ['civil'] }
-        ],
-        vocational_top: [
-          { name: '南京铁道职业技术学院', city: '南京', tier: '双高计划 · 铁路王牌', rkTag: '软科高职前列', schoolScore: 50, allowedMajors: ['铁道机车运用与维护', '铁道供电技术', '城市轨道交通运营管理', '机电一体化技术', '现代物流管理'] },
-          { name: '西安电力高等专科学校', city: '西安', tier: '公办高职 · 电力强校', rkTag: '软科电力高职', schoolScore: 49, allowedMajors: ['发电厂及电力系统', '供用电技术', '机电一体化技术', '大数据技术'] },
-          { name: '无锡职业技术学院', city: '无锡', tier: '双高计划 · A档高职', rkTag: '软科高职前列', schoolScore: 50, allowedMajors: ['机电一体化技术', '数控技术', '工业机器人技术', '软件技术', '物联网应用技术', '电子商务'] },
-          { name: '天津医学高等专科学校', city: '天津', tier: '双高计划 · 医学大专', rkTag: '软科医药高职 #2', schoolScore: 50, allowedMajors: ['口腔医学技术', '护理', '医学检验技术'] },
-          { name: '郑州铁路职业技术学院', city: '郑州', tier: '双高计划 · 铁路强校', rkTag: '软科高职前列', schoolScore: 49, allowedMajors: ['铁道机车运用与维护', '铁道供电技术', '城市轨道交通运营管理', '护理', '机电一体化技术'] },
-          { name: '长沙民政职业技术学院', city: '长沙', tier: '双高计划 · A档高职', rkTag: '软科高职前列', schoolScore: 49, allowedMajors: ['现代殡葬技术与管理', '护理', '学前教育', '软件技术', '大数据与会计', '现代物流管理'] },
-          { name: '武汉铁路职业技术学院', city: '武汉', tier: '双高计划 · 铁路高职', rkTag: '软科高职前列', schoolScore: 48, allowedMajors: ['铁道机车运用与维护', '铁道供电技术', '城市轨道交通运营管理', '机电一体化技术'] },
-          { name: '山东商业职业技术学院', city: '济南', tier: '双高计划 · A档高职', rkTag: '软科财经高职前列', schoolScore: 49, allowedMajors: ['电子商务', '现代物流管理', '大数据与会计', '软件技术', '人工智能技术应用'] },
-          { name: '杭州职业技术学院', city: '杭州', tier: '双高计划 · 公办高职', rkTag: '软科高职前列', schoolScore: 48, allowedMajors: ['机电一体化技术', '工业机器人技术', '软件技术', '电子商务', '学前教育'] },
-          { name: '成都航空职业技术学院', city: '成都', tier: '双高计划 · 航空王牌', rkTag: '软科高职前列', schoolScore: 50, allowedMajors: ['飞机机电设备维修', '数控技术', '工业机器人技术', '软件技术', '计算机应用技术'] }
-        ],
-        vocational_normal: [
-          { name: '石家庄铁路职业技术学院', city: '石家庄', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 44, allowedMajors: ['铁道机车运用与维护', '铁道供电技术', '建筑工程技术', '工程造价', '现代物流管理'] },
-          { name: '常州信息职业技术学院', city: '常州', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 45, allowedMajors: ['软件技术', '大数据技术', '计算机应用技术', '物联网应用技术', '人工智能技术应用', '电子商务'] },
-          { name: '安徽职业技术学院', city: '合肥', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 43, allowedMajors: ['机电一体化技术', '数控技术', '建筑工程技术', '大数据与会计', '现代物流管理', '软件技术'] },
-          { name: '湖南铁道职业技术学院', city: '株洲', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 45, allowedMajors: ['铁道机车运用与维护', '铁道供电技术', '城市轨道交通运营管理', '工业机器人技术'] },
-          { name: '四川建筑职业技术学院', city: '德阳', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 44, allowedMajors: ['建筑工程技术', '工程造价', '水利水电建筑工程', '现代物流管理'] },
-          { name: '福建船政交通职业学院', city: '福州', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 43, allowedMajors: ['铁道机车运用与维护', '城市轨道交通运营管理', '汽车检测与维修技术', '建筑工程技术', '现代物流管理'] },
-          { name: '江西财经职业学院', city: '九江', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 42, allowedMajors: ['大数据与会计', '电子商务', '现代物流管理', '计算机应用技术'] },
-          { name: '广州番禺职业技术学院', city: '广州', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 45, allowedMajors: ['机电一体化技术', '数控技术', '建筑工程技术', '大数据与会计', '现代物流管理', '软件技术'] },
-          { name: '苏州经贸职业技术学院', city: '苏州', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 42, allowedMajors: ['大数据与会计', '电子商务', '现代物流管理', '计算机应用技术'] },
-          { name: '山东医学高等专科学校', city: '临沂', tier: '公办医学专科', rkTag: '软科医药高职', schoolScore: 43, allowedMajors: ['口腔医学技术', '护理', '医学检验技术'] },
-          { name: '重庆医药高等专科学校', city: '重庆', tier: '公办医学专科', rkTag: '软科医药高职', schoolScore: 44, allowedMajors: ['口腔医学技术', '护理', '医学检验技术'] },
-          { name: '武汉软件工程职业学院', city: '武汉', tier: '公办高职专科', rkTag: '软科高职在榜', schoolScore: 43, allowedMajors: ['软件技术', '大数据技术', '计算机应用技术', '物联网应用技术', '人工智能技术应用', '电子商务'] }
-        ]
-      };
+      function buildFullSchoolsDB() {
+        const db = {
+          c9: [], s985: [], s211: [],
+          public_undergrad: [], private_undergrad: [],
+          vocational_top: [], vocational_normal: []
+        };
+        const raw = window.CHINA_SCHOOLS_FULL;
+        if (!raw || !Array.isArray(raw.rows)) {
+          return db;
+        }
+        const { groups, tiers, rks, rows, overrides } = raw;
+        for (let i = 0; i < rows.length; i++) {
+          const [grpIdx, name, city, tierIdx, rkIdx, schoolScore, kind] = rows[i];
+          const grp = groups[grpIdx];
+          if (!db[grp]) continue;
+          const obj = {
+            name,
+            city,
+            tier: tiers[tierIdx],
+            rkTag: rks[rkIdx],
+            schoolScore,
+            kind
+          };
+          const ov = overrides && overrides[name];
+          if (ov) {
+            if (ov.aPlusMajors) obj.aPlusMajors = ov.aPlusMajors;
+            if (ov.allowedMajors) obj.allowedMajors = ov.allowedMajors;
+            if (ov.allowedScenes) obj.allowedScenes = ov.allowedScenes;
+            if (ov.excludeScenes) obj.excludeScenes = ov.excludeScenes;
+            if (ov.excludeMajors) obj.excludeMajors = ov.excludeMajors;
+          }
+          db[grp].push(obj);
+        }
+        return db;
+      }
+
+      const SCHOOLS_DB = buildFullSchoolsDB();
 
       /**
        * 教育部标准专业目录数据库（共 83 个规范名称：57 个本科专业 + 26 个高职专科专业）
@@ -2395,13 +2633,13 @@
 
         if (lvBonus === 0) return raw;
 
-        // 高稀有度提升倍率（满级 Lv.20 时约 +38% SR、+76% SSR、+95% UR 相对加成）
+        // 高稀有度温和提升倍率（满级 Lv.20 时约 +23% SR、+38% SSR、+47.5% UR 相对加成）
         const mult = {
           N: 1,
           R: 1,
-          SR: 1 + lvBonus * 0.02,
-          SSR: 1 + lvBonus * 0.04,
-          UR: 1 + lvBonus * 0.05
+          SR: 1 + lvBonus * 0.012,
+          SSR: 1 + lvBonus * 0.02,
+          UR: 1 + lvBonus * 0.025
         };
 
         let highGain = 0;
@@ -2453,23 +2691,78 @@
       /* =========================================================
          四、卡牌生成引擎
          ========================================================= */
-      function applySchoolMajorFilters(pool, schoolObj) {
+      function matchByKind(m, schoolObj, degree) {
+        const kind = schoolObj.kind || 'general';
+        if (kind === 'med') {
+          return m.scene === 'med' || m.name === '药学' || m.name === '生物医学工程';
+        }
+        if (kind === 'fin') {
+          return degree === '专科'
+            ? ['biz', 'tech', 'voc'].includes(m.scene) && m.name !== '铁道机车运用与维护' && m.name !== '飞机机电设备维修'
+            : ['biz', 'arts', 'tech'].includes(m.scene);
+        }
+        if (kind === 'law') {
+          return degree === '专科'
+            ? ['biz', 'tech', 'arts'].includes(m.scene)
+            : ['biz', 'arts'].includes(m.scene);
+        }
+        if (kind === 'rail') {
+          return ['tech', 'voc', 'civil', 'biz'].includes(m.scene);
+        }
+        if (kind === 'power') {
+          return ['tech', 'lab', 'civil', 'voc', 'biz'].includes(m.scene);
+        }
+        if (kind === 'normal') {
+          return ['arts', 'biz', 'tech', 'lab'].includes(m.scene);
+        }
+        if (kind === 'art') {
+          return degree === '专科'
+            ? ['arts', 'biz', 'tech'].includes(m.scene)
+            : (['arts', 'biz'].includes(m.scene) || m.name === '软件工程' || m.name === '人工智能');
+        }
+        if (kind === 'agri') {
+          return ['lab', 'biz', 'tech', 'civil'].includes(m.scene);
+        }
+        if (kind === 'civil') {
+          return ['civil', 'tech', 'biz', 'voc'].includes(m.scene);
+        }
+        if (kind === 'tech') {
+          return ['tech', 'lab', 'civil', 'biz', 'voc'].includes(m.scene);
+        }
+        // general：无明确医药标签的民办/普通学院及普通专科默认不抽临床/医学类
+        if (schoolObj.schoolScore < 65) {
+          return m.scene !== 'med';
+        }
+        return true;
+      }
+
+      function applySchoolMajorFilters(pool, schoolObj, degree, strictNoFallback) {
         let filtered = pool;
+        const hasExplicit =
+          (schoolObj.allowedMajors && schoolObj.allowedMajors.length > 0) ||
+          (schoolObj.allowedScenes && schoolObj.allowedScenes.length > 0) ||
+          (schoolObj.excludeScenes && schoolObj.excludeScenes.length > 0) ||
+          (schoolObj.excludeMajors && schoolObj.excludeMajors.length > 0);
+
         if (schoolObj.allowedMajors && schoolObj.allowedMajors.length > 0) {
           const m1 = filtered.filter(m => schoolObj.allowedMajors.includes(m.name));
-          if (m1.length > 0) filtered = m1;
+          if (strictNoFallback || m1.length > 0) filtered = m1;
         }
         if (schoolObj.allowedScenes && schoolObj.allowedScenes.length > 0) {
           const m2 = filtered.filter(m => schoolObj.allowedScenes.includes(m.scene));
-          if (m2.length > 0) filtered = m2;
+          if (strictNoFallback || m2.length > 0) filtered = m2;
         }
         if (schoolObj.excludeScenes && schoolObj.excludeScenes.length > 0) {
           const m3 = filtered.filter(m => !schoolObj.excludeScenes.includes(m.scene));
-          if (m3.length > 0) filtered = m3;
+          if (strictNoFallback || m3.length > 0) filtered = m3;
         }
         if (schoolObj.excludeMajors && schoolObj.excludeMajors.length > 0) {
           const m4 = filtered.filter(m => !schoolObj.excludeMajors.includes(m.name));
-          if (m4.length > 0) filtered = m4;
+          if (strictNoFallback || m4.length > 0) filtered = m4;
+        }
+        if (!hasExplicit && schoolObj.kind) {
+          const m5 = filtered.filter(m => matchByKind(m, schoolObj, degree));
+          if (strictNoFallback || m5.length > 0) filtered = m5;
         }
         return filtered;
       }
@@ -2516,7 +2809,7 @@
             majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
             break;
           case 'phd_normal':
-            schoolObj = pickRandom([...SCHOOLS_DB.public_undergrad, ...SCHOOLS_DB.s211.slice(0, 5)]);
+            schoolObj = pickRandom([...SCHOOLS_DB.public_undergrad, ...SCHOOLS_DB.s211]);
             majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
             break;
           case 'phd_985_211':
@@ -2532,7 +2825,7 @@
             majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
         }
 
-        majorPool = applySchoolMajorFilters(majorPool, schoolObj);
+        majorPool = applySchoolMajorFilters(majorPool, schoolObj, entry.degree, false);
 
         // C9 UR 与双高王牌高职优先匹配该校内的热门或王牌专业
         if ((tk === 'undergrad_c9' || tk === 'master_c9') && entry.rarity === 'UR') {
@@ -2549,14 +2842,7 @@
 
         // 高考志愿盲盒包：仅本科触发服从调剂判定，且严格遵守本校学科限制
         if (packId === 'gaokao' && entry.degree === '本科' && entry.rarity !== 'UR' && majorObj.isHot && Math.random() < 0.28) {
-          const basePits = MAJORS_DB.filter(m => m.isPit);
-          const legalPits = basePits.filter(m => {
-            if (schoolObj.allowedMajors && !schoolObj.allowedMajors.includes(m.name)) return false;
-            if (schoolObj.allowedScenes && !schoolObj.allowedScenes.includes(m.scene)) return false;
-            if (schoolObj.excludeScenes && schoolObj.excludeScenes.includes(m.scene)) return false;
-            if (schoolObj.excludeMajors && schoolObj.excludeMajors.includes(m.name)) return false;
-            return true;
-          });
+          const legalPits = applySchoolMajorFilters(MAJORS_DB.filter(m => m.isPit), schoolObj, entry.degree, true);
           if (legalPits.length > 0) {
             majorObj = pickRandom(legalPits);
             forceAdjust = true;
@@ -2784,7 +3070,7 @@
         const sScore = schoolObj.schoolScore || 60;
         const isAPlusHit =
           (schoolObj.aPlusMajors && schoolObj.aPlusMajors.includes(majorObj.name)) ||
-          (majorObj.isVocAce && sScore >= 48);
+          (majorObj.isVocAce && sScore >= 47);
 
         if (isAPlusHit) {
           return { grade: 'A+', bonus: 8 };
@@ -2806,10 +3092,12 @@
         return majorObj.majorScore >= 72 ? { grade: 'B', bonus: -4 } : { grade: 'C', bonus: -7 };
       }
 
-      function generateCard(packId, level, forceMinSR, repeatCtx) {
+      function generateCard(packId, level, forceExactSR, repeatCtx) {
         let matrix = getEffectiveMatrix(packId, level);
-        if (forceMinSR) {
-          matrix = matrix.filter(m => RARITY_RANK[m.rarity] >= 3);
+        if (forceExactSR) {
+          // 十连保底只保底 SR，绝不人为放大 SSR / UR 概率
+          const srOnly = matrix.filter(m => m.rarity === 'SR');
+          matrix = srOnly.length > 0 ? srOnly : matrix.filter(m => RARITY_RANK[m.rarity] >= 3);
         }
 
         const entry = rollWeightedItem(matrix);
@@ -3397,9 +3685,11 @@
 
             <div class="card-actions-bar">
               <span style="font-size:11px;color:var(--ink-sub);">来源：${escapeHtml((PACK_CONFIGS[card.packId] || PACK_CONFIGS.base).name)}</span>
-              <button type="button" class="btn-pill primary" data-rank-uid="${card.uid}">
-                📊 查看 4,384 万全国模拟排名
-              </button>
+              <div class="card-actions-btns">
+                <button type="button" class="btn-pill" data-share-uid="${card.uid}">📥 保存分享图</button>
+                <button type="button" class="btn-pill primary" data-rank-uid="${card.uid}">📊 全国模拟排名</button>
+                <button type="button" class="btn-pill btn-back-pack" data-back-pack="1">↑ 返回继续拆包</button>
+              </div>
             </div>
           </div>
         `;
@@ -3557,6 +3847,13 @@
         refreshAllUI();
         renderSingleCard(card);
 
+        if (window.innerWidth <= 900) {
+          setTimeout(() => {
+            const box = document.getElementById('singleCardContainer');
+            if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 120);
+        }
+
         if (card.rarity === 'SSR' || card.rarity === 'UR') {
           fireConfetti(card.rarity === 'UR');
         }
@@ -3647,7 +3944,7 @@
         `).join('');
 
         document.getElementById('modalProbBody').innerHTML = `
-          <p style="margin-top:0;">当前查看卡包：<strong>${escapeHtml(pack.name)}</strong>（当前等级：<strong>Lv.${state.level}</strong>，十连保底至少 1 张 SR 及以上）</p>
+          <p style="margin-top:0;">当前查看卡包：<strong>${escapeHtml(pack.name)}</strong>（当前等级：<strong>Lv.${state.level}</strong>，十连保底第 10 抽保底 <strong>SR</strong>，不会人为放大 SSR/UR 概率）</p>
           <h4 style="margin:8px 0 4px;">1. 当前稀有度掉率</h4>
           <table class="prob-table">
             <thead><tr><th>稀有度</th><th>当前实际概率</th></tr></thead>
@@ -3717,6 +4014,356 @@
         body.innerHTML = buildCardHtml(card);
         bindCardTiltEffect(body.querySelector('.archive-card'));
         openModal('modalDetail');
+      }
+
+      /* =========================================================
+         十一·补、原生 2x Canvas 高清档案分享图生成
+         ========================================================= */
+      function drawRoundRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const chars = Array.from(String(text || ''));
+        const lines = [];
+        let line = '';
+        for (let i = 0; i < chars.length; i++) {
+          const test = line + chars[i];
+          if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+            lines.push(line);
+            line = chars[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function renderCardShareCanvas(card) {
+        const W = 900;
+        const H = 1260;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const rarityTheme = {
+          N: { border: '#64748b', accent: '#475569', bgTop: '#faf7f0', bgBot: '#f3ede0', fill: 'rgba(100, 116, 139, 0.25)' },
+          R: { border: '#2563eb', accent: '#1d4ed8', bgTop: '#faf8f2', bgBot: '#eff6ff', fill: 'rgba(37, 99, 235, 0.25)' },
+          SR: { border: '#7c3aed', accent: '#6d28d9', bgTop: '#fcfaff', bgBot: '#f5f3ff', fill: 'rgba(124, 58, 237, 0.26)' },
+          SSR: { border: '#d97706', accent: '#b45309', bgTop: '#fffdf7', bgBot: '#fff3d6', fill: 'rgba(217, 119, 6, 0.28)' },
+          UR: { border: '#db2777', accent: '#be185d', bgTop: '#fffdf9', bgBot: '#fdf2f8', fill: 'rgba(219, 39, 119, 0.28)' }
+        }[card.rarity] || { border: '#475569', accent: '#334155', bgTop: '#faf7f0', bgBot: '#f3ede0', fill: 'rgba(100,116,139,0.25)' };
+
+        // 1. 外层纸质底背景
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, rarityTheme.bgTop);
+        bgGrad.addColorStop(1, rarityTheme.bgBot);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 淡淡装饰网格点
+        ctx.fillStyle = 'rgba(140, 120, 90, 0.12)';
+        for (let gx = 24; gx < W; gx += 32) {
+          for (let gy = 24; gy < H; gy += 32) {
+            ctx.fillRect(gx, gy, 2, 2);
+          }
+        }
+
+        // 2. 主卡片容器
+        drawRoundRectPath(ctx, 36, 36, W - 72, H - 72, 28);
+        ctx.fillStyle = '#fffdf8';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = rarityTheme.border;
+        ctx.stroke();
+
+        // 顶部主题彩条
+        ctx.save();
+        drawRoundRectPath(ctx, 36, 36, W - 72, 16, 28);
+        ctx.fillStyle = rarityTheme.border;
+        ctx.fill();
+        ctx.restore();
+
+        const fontSans = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+        const fontMono = 'ui-monospace, Menlo, Consolas, monospace';
+
+        // 3. 顶部栏：编号 + 稀有度 + 总分
+        drawRoundRectPath(ctx, 70, 78, 280, 40, 10);
+        ctx.fillStyle = '#f6f2e9';
+        ctx.fill();
+        ctx.strokeStyle = '#dfd6c5';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#57606a';
+        ctx.font = `700 18px ${fontMono}`;
+        ctx.fillText(`#${formatNumber(card.serial)} / 43,839,100`, 86, 104);
+
+        // 总分胶囊
+        drawRoundRectPath(ctx, 704, 78, 126, 40, 10);
+        ctx.fillStyle = '#1f2329';
+        ctx.fill();
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = `800 20px ${fontMono}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`${card.score} 分`, 767, 105);
+
+        // 稀有度胶囊
+        drawRoundRectPath(ctx, 540, 78, 148, 40, 20);
+        ctx.fillStyle = rarityTheme.border;
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 18px ${fontSans}`;
+        ctx.fillText(RARITY_LABEL[card.rarity], 614, 104);
+        ctx.textAlign = 'left';
+
+        // 4. 校名、梯队、软科标签与专业
+        let yCursor = 178;
+        ctx.fillStyle = '#1f2329';
+        let schoolFontSize = card.school.length > 12 ? 32 : 40;
+        ctx.font = `900 ${schoolFontSize}px ${fontSans}`;
+        const schoolLines = wrapCanvasText(ctx, card.school, 750);
+        schoolLines.slice(0, 2).forEach(ln => {
+          ctx.fillText(ln, 70, yCursor);
+          yCursor += schoolFontSize + 10;
+        });
+
+        // 梯队 + 软科标签行
+        ctx.font = `800 18px ${fontSans}`;
+        const tText = card.tier || '';
+        const tW = ctx.measureText(tText).width + 24;
+        drawRoundRectPath(ctx, 70, yCursor - 22, tW, 32, 8);
+        ctx.fillStyle = '#fef3c7';
+        ctx.fill();
+        ctx.strokeStyle = '#fcd34d';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#92400e';
+        ctx.fillText(tText, 82, yCursor);
+
+        if (card.rkTag) {
+          const rx = 70 + tW + 12;
+          const rW = ctx.measureText(card.rkTag).width + 24;
+          drawRoundRectPath(ctx, rx, yCursor - 22, rW, 32, 8);
+          ctx.fillStyle = '#eff6ff';
+          ctx.fill();
+          ctx.strokeStyle = '#bfdbfe';
+          ctx.stroke();
+          ctx.fillStyle = '#1d4ed8';
+          ctx.fillText(card.rkTag, rx + 12, yCursor);
+        }
+        yCursor += 42;
+
+        // 专业名称 + 软科评级
+        ctx.fillStyle = '#1e293b';
+        ctx.font = `800 26px ${fontSans}`;
+        const majorLine = `${card.major}${card.majorGrade ? ' · 软科 ' + card.majorGrade : ''}`;
+        ctx.fillText(majorLine, 70, yCursor);
+        yCursor += 28;
+        ctx.fillStyle = '#57606a';
+        ctx.font = `600 18px ${fontSans}`;
+        ctx.fillText(card.category, 70, yCursor);
+        yCursor += 26;
+
+        // 5. 学历与年级状态双栏
+        const boxW = (W - 140 - 18) / 2;
+        drawRoundRectPath(ctx, 70, yCursor, boxW, 74, 12);
+        ctx.fillStyle = '#f6f2e9';
+        ctx.fill();
+        ctx.strokeStyle = '#dfd6c5';
+        ctx.stroke();
+        ctx.fillStyle = '#57606a';
+        ctx.font = `600 16px ${fontSans}`;
+        ctx.fillText('学历层次 / 城市', 88, yCursor + 26);
+        ctx.fillStyle = '#1f2329';
+        ctx.font = `800 20px ${fontSans}`;
+        ctx.fillText(`${card.degree} · ${card.city}`, 88, yCursor + 56);
+
+        drawRoundRectPath(ctx, 70 + boxW + 18, yCursor, boxW, 74, 12);
+        ctx.fillStyle = '#f6f2e9';
+        ctx.fill();
+        ctx.strokeStyle = '#dfd6c5';
+        ctx.stroke();
+        ctx.fillStyle = '#57606a';
+        ctx.font = `600 16px ${fontSans}`;
+        ctx.fillText('当前年级 / 毕业状态', 88 + boxW + 18, yCursor + 26);
+        ctx.fillStyle = '#1f2329';
+        ctx.font = `800 18px ${fontSans}`;
+        const gLines = wrapCanvasText(ctx, `${card.grade} · ${card.gradStatus}`, boxW - 36);
+        ctx.fillText(gLines[0] || '', 88 + boxW + 18, yCursor + 56);
+        yCursor += 96;
+
+        // 6. 此时此刻的愿望
+        ctx.font = `600 20px ${fontSans}`;
+        const wishLines = wrapCanvasText(ctx, `“${card.wish}”`, W - 188).slice(0, 3);
+        const wishBoxH = 52 + wishLines.length * 28;
+        drawRoundRectPath(ctx, 70, yCursor, W - 140, wishBoxH, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#dfd6c5';
+        ctx.stroke();
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(70, yCursor + 8, 6, wishBoxH - 16);
+        ctx.font = `800 16px ${fontSans}`;
+        ctx.fillText('💭 此时此刻的愿望', 92, yCursor + 28);
+        ctx.fillStyle = '#1f2329';
+        ctx.font = `600 20px ${fontSans}`;
+        wishLines.forEach((wl, idx) => {
+          ctx.fillText(wl, 92, yCursor + 58 + idx * 28);
+        });
+        yCursor += wishBoxH + 24;
+
+        // 7. 左侧雷达图 + 右侧六维数值条
+        const radarPanelX = 70;
+        const radarPanelY = yCursor;
+        const radarPanelW = 340;
+        const radarPanelH = 290;
+        drawRoundRectPath(ctx, radarPanelX, radarPanelY, radarPanelW, radarPanelH, 16);
+        ctx.fillStyle = '#f8f5ed';
+        ctx.fill();
+        ctx.strokeStyle = '#dfd6c5';
+        ctx.stroke();
+
+        const cx = radarPanelX + radarPanelW / 2;
+        const cy = radarPanelY + radarPanelH / 2 + 4;
+        const maxR = 88;
+        const angles = STAT_KEYS.map((_, i) => -Math.PI / 2 + (i * Math.PI * 2) / 6);
+
+        [0.25, 0.5, 0.75, 1].forEach(lv => {
+          ctx.beginPath();
+          angles.forEach((ang, i) => {
+            const x = cx + Math.cos(ang) * maxR * lv;
+            const y = cy + Math.sin(ang) * maxR * lv;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.closePath();
+          ctx.strokeStyle = '#d6cbb8';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        angles.forEach(ang => {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(ang) * maxR, cy + Math.sin(ang) * maxR);
+          ctx.strokeStyle = '#d6cbb8';
+          ctx.stroke();
+        });
+
+        ctx.beginPath();
+        angles.forEach((ang, i) => {
+          const ratio = clamp(card.stats[STAT_KEYS[i].key] / 100, 0.08, 1);
+          const x = cx + Math.cos(ang) * maxR * ratio;
+          const y = cy + Math.sin(ang) * maxR * ratio;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = rarityTheme.fill;
+        ctx.fill();
+        ctx.strokeStyle = rarityTheme.border;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = '#334155';
+        ctx.font = `700 17px ${fontSans}`;
+        angles.forEach((ang, i) => {
+          const lx = cx + Math.cos(ang) * (maxR + 24);
+          const ly = cy + Math.sin(ang) * (maxR + 24) + 6;
+          ctx.textAlign = Math.cos(ang) > 0.25 ? 'left' : (Math.cos(ang) < -0.25 ? 'right' : 'center');
+          ctx.fillText(STAT_KEYS[i].label, lx, ly);
+        });
+        ctx.textAlign = 'left';
+
+        // 右侧六维条 + 词条
+        const rightX = 434;
+        const rightW = W - 70 - rightX;
+        let ry = radarPanelY + 8;
+        ctx.fillStyle = '#57606a';
+        ctx.font = `800 17px ${fontSans}`;
+        ctx.fillText('命运与专业词条', rightX, ry + 14);
+        ry += 28;
+
+        const traitColors = {
+          positive: { bg: '#ecfdf5', bd: '#a7f3d0', fg: '#065f46' },
+          neutral: { bg: '#eff6ff', bd: '#bfdbfe', fg: '#1e40af' },
+          meme: { bg: '#fef2f2', bd: '#fecaca', fg: '#991b1b' }
+        };
+        ctx.font = `700 16px ${fontSans}`;
+        card.traits.forEach(tr => {
+          const tc = traitColors[tr.type] || traitColors.neutral;
+          const tw = Math.min(rightW, ctx.measureText(tr.text).width + 24);
+          drawRoundRectPath(ctx, rightX, ry, tw, 30, 8);
+          ctx.fillStyle = tc.bg;
+          ctx.fill();
+          ctx.strokeStyle = tc.bd;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = tc.fg;
+          ctx.fillText(tr.text, rightX + 12, ry + 21);
+          ry += 38;
+        });
+
+        ry = Math.max(ry + 8, radarPanelY + 150);
+        const colW = (rightW - 18) / 2;
+        STAT_KEYS.forEach((sk, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const bx = rightX + col * (colW + 18);
+          const by = ry + row * 44;
+          const val = card.stats[sk.key];
+          ctx.fillStyle = '#57606a';
+          ctx.font = `600 15px ${fontSans}`;
+          ctx.fillText(sk.label, bx, by);
+          ctx.fillStyle = '#1f2329';
+          ctx.font = `800 15px ${fontMono}`;
+          ctx.textAlign = 'right';
+          ctx.fillText(String(val), bx + colW, by);
+          ctx.textAlign = 'left';
+          drawRoundRectPath(ctx, bx, by + 8, colW, 8, 4);
+          ctx.fillStyle = '#e5dec9';
+          ctx.fill();
+          drawRoundRectPath(ctx, bx, by + 8, Math.max(8, (colW * val) / 100), 8, 4);
+          ctx.fillStyle = rarityTheme.accent;
+          ctx.fill();
+        });
+
+        // 8. 底部模拟排名与分享水印
+        const overall = calcNationalRank(card.score);
+        drawRoundRectPath(ctx, 70, H - 178, W - 140, 62, 12);
+        ctx.fillStyle = '#1f2937';
+        ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.font = `800 20px ${fontSans}`;
+        ctx.fillText(`🏆 超越全国 ${overall.pct}% 在校大学生 · 模拟第 ${formatNumber(overall.rank)} 名`, 92, H - 140);
+
+        ctx.fillStyle = '#8b949e';
+        ctx.font = `700 17px ${fontSans}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('4384万分之一 · 中国高校与专业档案卡  |  cards.mrshitsun.com', W / 2, H - 68);
+        ctx.textAlign = 'left';
+
+        return canvas;
+      }
+
+      function openShareImageModal(uid) {
+        const card = state.cards.find(c => c.uid === uid) || currentSingleCard;
+        if (!card) return;
+        const canvas = renderCardShareCanvas(card);
+        const dataUrl = canvas.toDataURL('image/png');
+        const img = document.getElementById('sharePreviewImg');
+        const dl = document.getElementById('btnDownloadShare');
+        img.src = dataUrl;
+        dl.href = dataUrl;
+        dl.download = `4384w-${card.school}-${card.degree}-${card.rarity}.png`;
+        openModal('modalShare');
       }
 
       /* =========================================================
@@ -3894,6 +4541,19 @@
           const rankBtn = e.target.closest('[data-rank-uid]');
           if (rankBtn) {
             showRankModal(rankBtn.dataset.rankUid);
+            return;
+          }
+
+          const shareBtn = e.target.closest('[data-share-uid]');
+          if (shareBtn) {
+            openShareImageModal(shareBtn.dataset.shareUid);
+            return;
+          }
+
+          const backBtn = e.target.closest('[data-back-pack]');
+          if (backBtn) {
+            const packCol = document.querySelector('.pack-column');
+            if (packCol) packCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
             return;
           }
 
