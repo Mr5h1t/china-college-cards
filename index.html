@@ -2831,52 +2831,172 @@
       }
 
       /* =========================================================
-         四、卡牌生成引擎
+         四、卡牌生成引擎（严格校验硕博授权点与真实开设专业边界）
          ========================================================= */
+      // 真实拥有博士学位授权资格的公办双非省重点大学白名单（与 C9/985/211/双一流共同组成真实博士池）
+      const PHD_ELIGIBLE_PUB_NAMES = new Set([
+        '深圳大学', '杭州电子科技大学', '重庆邮电大学', '南京邮电大学', '江苏大学',
+        '浙江工业大学', '广东工业大学', '昆明理工大学', '燕山大学', '湘潭大学',
+        '青岛大学', '成都理工大学', '东北电力大学', '南京工业大学', '上海理工大学',
+        '南方医科大学', '浙江财经大学', '福建师范大学', '首都医科大学', '首都经济贸易大学',
+        '河北大学', '河北医科大学', '河北师范大学', '河北农业大学', '山西医科大学',
+        '山西师范大学', '山西农业大学', '山西财经大学', '内蒙古农业大学', '内蒙古师范大学',
+        '沈阳工业大学', '沈阳航空航天大学', '沈阳农业大学', '中国医科大学', '东北财经大学',
+        '大连医科大学', '长春理工大学', '吉林农业大学', '东北石油大学', '黑龙江大学',
+        '哈尔滨医科大学', '黑龙江中医药大学', '江苏师范大学', '扬州大学', '徐州医科大学',
+        '南京信息工程大学', '中国计量大学', '浙江工商大学', '浙江中医药大学', '温州医科大学',
+        '安徽医科大学', '安徽师范大学', '安徽农业大学', '安徽理工大学', '福建农林大学',
+        '福建医科大学', '集美大学', '华侨大学', '江西财经大学', '江西师范大学',
+        '江西农业大学', '江西理工大学', '山东师范大学', '山东农业大学', '山东科技大学',
+        '山东财经大学', '山东第一医科大学', '河南大学', '河南农业大学', '河南师范大学',
+        '河南理工大学', '湖北大学', '武汉科技大学', '湖北工业大学', '三峡大学',
+        '长江大学', '长沙理工大学', '湖南农业大学', '湖南科技大学', '湖南中医药大学',
+        '广东外语外贸大学', '广东海洋大学', '广州大学', '汕头大学', '广西医科大学',
+        '广西师范大学', '桂林电子科技大学', '桂林理工大学', '重庆医科大学', '西南政法大学',
+        '西南石油大学', '四川师范大学', '西南科技大学', '昆明医科大学', '云南农业大学',
+        '云南师范大学', '陕西科技大学', '西北政法大学', '西安建筑科技大学', '西安理工大学',
+        '陕西中医药大学', '兰州理工大学', '西北师范大学', '新疆农业大学', '新疆医科大学',
+        '浙江师范大学', '青岛科技大学', '辽宁师范大学', '哈尔滨理工大学', '重庆交通大学',
+        '西安工业大学', '中北大学', '天津师范大学', '天津工业大学', '天津财经大学',
+        '长春工业大学', '河北科技大学', '华北理工大学', '北京工商大学', '北京建筑大学'
+      ]);
+
+      // 真实开设有医学门类专业的综合大学白名单（不含单纯理工/财经/政法/师范）
+      const MED_CAPABLE_SCHOOLS = new Set([
+        '北京大学', '清华大学', '浙江大学', '上海交通大学', '复旦大学', '南京大学',
+        '武汉大学', '华中科技大学', '中山大学', '四川大学', '同济大学', '东南大学',
+        '厦门大学', '南开大学', '中南大学', '山东大学', '吉林大学', '西安交通大学',
+        '电子科技大学', '郑州大学', '苏州大学', '暨南大学', '南昌大学', '广西大学',
+        '海南大学', '贵州大学', '云南大学', '延边大学', '宁夏大学', '石河子大学',
+        '青海大学', '西藏大学', '深圳大学', '江苏大学', '青岛大学', '扬州大学',
+        '南通大学', '宁波大学', '三峡大学', '长江大学', '湖北大学', '广州大学',
+        '汕头大学', '杭州师范大学', '温州大学', '绍兴大学', '延安大学', '北华大学',
+        '嘉兴大学', '成都大学', '大理大学', '吉首大学', '湖南师范大学', '河北大学',
+        '西北大学', '河南大学', '安徽理工大学', '华侨大学', '江汉大学', '南华大学'
+      ]);
+
+      // 真实开设有农林水产类专业的综合大学白名单（不含理工/财经/纯粹文理校）
+      const AGRI_CAPABLE_SCHOOLS = new Set([
+        '浙江大学', '中国农业大学', '西北农林科技大学', '吉林大学', '中山大学',
+        '西南大学', '扬州大学', '海南大学', '贵州大学', '云南大学', '广西大学',
+        '延边大学', '宁夏大学', '石河子大学', '青海大学', '西藏大学', '长江大学',
+        '佛山大学', '黑龙江八一农垦大学', '西藏农牧大学', '河北大学', '河南大学'
+      ]);
+
+      // 真实开设有体育学类专业的综合/师范名校白名单
+      const SPORT_CAPABLE_SCHOOLS = new Set([
+        '北京师范大学', '华东师范大学', '华中师范大学', '东北师范大学', '陕西师范大学',
+        '华南师范大学', '湖南师范大学', '南京师范大学', '福建师范大学', '西南大学',
+        '浙江大学', '吉林大学', '苏州大学', '郑州大学', '山东大学', '西南政法大学',
+        '集美大学', '扬州大学', '广州大学', '深圳大学', '辽宁师范大学', '河南大学',
+        '曲阜师范大学', '江西师范大学', '广西师范大学', '云南师范大学', '西北师范大学'
+      ]);
+
+      // 真实开设有艺术学类专业的综合/重点高校白名单（含理工强校工业/数字设计外另以 normal/fineart 为主）
+      const ART_CAPABLE_SCHOOLS = new Set([
+        '清华大学', '北京大学', '浙江大学', '上海交通大学', '同济大学', '东南大学',
+        '武汉大学', '厦门大学', '四川大学', '山东大学', '吉林大学', '北京师范大学',
+        '华东师范大学', '苏州大学', '江南大学', '东华大学', '南京师范大学', '西南大学',
+        '暨南大学', '深圳大学', '广州大学', '青岛大学', '中国传媒大学'
+      ]);
+
+      function isDomainAllowedForSchool(m, schoolObj) {
+        const kind = schoolObj.kind || 'general';
+        if (m.sub === 'agri' && kind !== 'agri' && !AGRI_CAPABLE_SCHOOLS.has(schoolObj.name)) {
+          return false;
+        }
+        if (m.sub === 'sport' && kind !== 'sport' && !SPORT_CAPABLE_SCHOOLS.has(schoolObj.name)) {
+          return false;
+        }
+        if (m.sub === 'art' && !['fineart', 'music', 'normal'].includes(kind) && !ART_CAPABLE_SCHOOLS.has(schoolObj.name)) {
+          return false;
+        }
+        if (m.scene === 'med' && kind !== 'med' && !MED_CAPABLE_SCHOOLS.has(schoolObj.name)) {
+          return false;
+        }
+        if (['教育学', '心理学', '历史学', '哲学'].includes(m.name) && ['rail', 'power', 'tech', 'civil', 'med', 'pharma', 'agri', 'sport', 'music'].includes(kind)) {
+          return false;
+        }
+        if ((['教育学', '历史学'].includes(m.name) && ['fin', 'law'].includes(kind)) || (m.name === '哲学' && kind === 'fin')) {
+          return false;
+        }
+        if (['机械设计制造及其自动化', '车辆工程', '飞行器设计与工程', '电气工程及其自动化', '土木工程', '建筑学', '水利水电工程', '化学工程与工艺'].includes(m.name) && ['fin', 'law', 'lang', 'music', 'fineart', 'sport', 'med', 'pharma', 'normal'].includes(kind)) {
+          return false;
+        }
+        return true;
+      }
+
       function matchByKind(m, schoolObj, degree) {
         const kind = schoolObj.kind || 'general';
+        if (kind === 'pharma') {
+          return degree === '专科'
+            ? ['护理', '医学检验技术', '口腔医学技术'].includes(m.name)
+            : ['药学', '生物医学工程', '应用化学', '化学工程与工艺', '生物工程'].includes(m.name);
+        }
         if (kind === 'med') {
+          if (schoolObj.name.includes('中医')) {
+            return degree === '专科'
+              ? ['护理', '医学检验技术'].includes(m.name)
+              : ['中医学', '临床医学', '护理学', '药学'].includes(m.name);
+          }
           return m.scene === 'med' || m.name === '药学' || m.name === '生物医学工程';
+        }
+        if (kind === 'music') {
+          return degree === '专科' ? m.sub === 'art' : m.name === '音乐表演';
+        }
+        if (kind === 'fineart') {
+          return degree === '专科'
+            ? (m.sub === 'art' || m.name === '学前教育')
+            : (m.sub === 'art' || ['传播学', '新闻学'].includes(m.name));
+        }
+        if (kind === 'lang') {
+          return degree === '专科'
+            ? ['电子商务', '现代物流管理', '学前教育', '大数据与会计'].includes(m.name)
+            : ['英语', '汉语言文学', '新闻学', '传播学', '法学', '国际经济与贸易', '金融学', '经济学', '行政管理'].includes(m.name);
         }
         if (kind === 'fin') {
           return degree === '专科'
-            ? ['biz', 'tech', 'voc'].includes(m.scene) && m.name !== '铁道机车运用与维护' && m.name !== '飞机机电设备维修'
-            : ['biz', 'arts', 'tech'].includes(m.scene);
+            ? ['大数据与会计', '电子商务', '现代物流管理', '大数据技术', '计算机应用技术', '软件技术'].includes(m.name)
+            : (m.scene === 'biz' || ['计算机科学与技术', '数据科学与大数据技术', '人工智能', '软件工程', '新闻学', '英语'].includes(m.name));
         }
         if (kind === 'law') {
           return degree === '专科'
-            ? ['biz', 'tech', 'arts'].includes(m.scene)
-            : ['biz', 'arts'].includes(m.scene);
+            ? ['大数据与会计', '大数据技术', '计算机应用技术', '现代物流管理'].includes(m.name)
+            : ['法学', '行政管理', '网络空间安全', '心理学', '汉语言文学', '新闻学', '经济学', '金融学'].includes(m.name);
         }
         if (kind === 'rail') {
           return ['tech', 'voc', 'civil', 'biz'].includes(m.scene);
         }
         if (kind === 'power') {
-          return ['tech', 'lab', 'civil', 'voc', 'biz'].includes(m.scene);
+          return ['tech', 'civil', 'biz', 'voc'].includes(m.scene) || (m.scene === 'lab' && m.sub !== 'agri' && m.name !== '药学' && m.name !== '生物医学工程');
         }
         if (kind === 'normal') {
-          return ['arts', 'biz', 'tech', 'lab'].includes(m.scene);
+          if (degree === '专科') {
+            return ['学前教育', '计算机应用技术', '大数据技术', '大数据与会计', '电子商务', '现代物流管理', '数字媒体艺术设计'].includes(m.name);
+          }
+          return ['arts', 'biz', 'tech'].includes(m.scene) || ['数学与应用数学', '物理学', '应用化学', '生物科学'].includes(m.name);
         }
         if (kind === 'sport') {
           return m.sub === 'sport';
         }
-        if (kind === 'art') {
-          return degree === '专科'
-            ? (m.sub === 'art' || ['学前教育', '电子商务'].includes(m.name))
-            : (m.sub === 'art' || ['新闻学', '传播学', '英语', '汉语言文学'].includes(m.name));
-        }
         if (kind === 'agri') {
-          return m.sub === 'agri' || ['生物科学', '生物工程', '食品科学与工程', '环境工程', '园林技术', '工商管理', '计算机科学与技术', '大数据技术'].includes(m.name);
+          return m.sub === 'agri' || ['生物科学', '生物工程', '食品科学与工程', '环境工程', '工商管理', '计算机科学与技术', '大数据技术', '电子商务', '现代物流管理'].includes(m.name);
         }
         if (kind === 'civil') {
           return ['civil', 'tech', 'biz', 'voc'].includes(m.scene);
         }
         if (kind === 'tech') {
-          return ['tech', 'lab', 'civil', 'biz', 'voc'].includes(m.scene);
+          return ['tech', 'civil', 'biz', 'voc'].includes(m.scene) || (m.scene === 'lab' && m.sub !== 'agri' && m.name !== '药学');
         }
-        // general：无明确医药标签的民办/普通学院及普通专科默认不抽临床/医学类
-        if (schoolObj.schoolScore < 65) {
-          return m.scene !== 'med';
+        // general：特殊人文校/科研院所及常规综合过滤
+        if (schoolObj.name === '中国社会科学院大学') {
+          return m.scene === 'biz' || (m.scene === 'arts' && !m.sub);
+        }
+        if (schoolObj.name === '中国科学院大学') {
+          return ['tech', 'lab'].includes(m.scene) && m.sub !== 'agri';
+        }
+        if (schoolObj.name === '外交学院') {
+          return ['法学', '英语', '国际经济与贸易', '金融学', '经济学', '行政管理'].includes(m.name);
         }
         return true;
       }
@@ -2909,6 +3029,10 @@
           const m5 = filtered.filter(m => matchByKind(m, schoolObj, degree));
           if (strictNoFallback || m5.length > 0) filtered = m5;
         }
+        // 无论是否配置了 overrides，始终经过学科专属域总闸门，防止精校校误吸入农/体/医/艺
+        const m6 = filtered.filter(m => isDomainAllowedForSchool(m, schoolObj));
+        if (strictNoFallback || m6.length > 0) filtered = m6;
+
         return filtered;
       }
 
@@ -2918,7 +3042,12 @@
         let majorPool = [];
         let forceAdjust = false;
 
-        // 选择院校
+        const masterPubPool = SCHOOLS_DB.public_undergrad.filter(
+          s => !/职业|应用技术|应用科学|洛桑|比勒费尔德|联合|学院/.test(s.name) && s.tier !== '中外合作办学本科'
+        );
+        const phdPubPool = SCHOOLS_DB.public_undergrad.filter(s => PHD_ELIGIBLE_PUB_NAMES.has(s.name));
+
+        // 选择院校（硕博池严格限定于真实具备硕士/博士学位授权资格的高校）
         switch (tk) {
           case 'vocational_normal':
             schoolObj = pickRandom(SCHOOLS_DB.vocational_normal);
@@ -2934,8 +3063,11 @@
             majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
             break;
           case 'undergrad_public':
-          case 'master_normal':
             schoolObj = pickRandom(SCHOOLS_DB.public_undergrad);
+            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
+            break;
+          case 'master_normal':
+            schoolObj = pickRandom(masterPubPool.length > 0 ? masterPubPool : SCHOOLS_DB.s211);
             majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
             break;
           case 'undergrad_211':
@@ -2954,7 +3086,7 @@
             majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
             break;
           case 'phd_normal':
-            schoolObj = pickRandom([...SCHOOLS_DB.public_undergrad, ...SCHOOLS_DB.s211]);
+            schoolObj = pickRandom([...phdPubPool, ...SCHOOLS_DB.s211]);
             majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
             break;
           case 'phd_985_211':
