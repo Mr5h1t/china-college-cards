@@ -1623,6 +1623,46 @@
       line-height: 1.6;
     }
 
+    .visit-counter-wrap {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .visit-counter-pill {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      color: var(--ink-sub);
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .visit-counter-pill.is-ready {
+      display: inline-flex;
+    }
+
+    .visit-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--good);
+      flex-shrink: 0;
+      animation: visitPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes visitPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
     .card-actions-btns {
       display: flex;
       flex-wrap: wrap;
@@ -2101,6 +2141,12 @@
         作者：<a href="https://github.com/Mr5h1t" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);text-decoration:none;border-bottom:1px dashed var(--accent);">GitHub @Mr5h1t</a>
         ·
         <a href="https://github.com/Mr5h1t/china-college-cards" target="_blank" rel="noopener noreferrer" style="color:var(--ink-sub);text-decoration:none;">项目源码仓库</a>
+      </div>
+      <div class="visit-counter-wrap">
+        <span class="visit-counter-pill" id="uiVisitCounter" aria-live="polite">
+          <span class="visit-dot" aria-hidden="true"></span>
+          <span>已有 <strong id="uiVisitUv">-</strong> 位同学来抽卡 · 累计访问 <strong id="uiVisitPv">-</strong> 次</span>
+        </span>
       </div>
     </footer>
   </div>
@@ -4977,6 +5023,58 @@
         });
       }
 
+      /**
+       * 初始化页脚公开访问人数计数器（同会话刷新不重复计数）
+       */
+      async function initVisitCounter() {
+        const VISIT_SESSION_KEY = 'college_cards_session_counted_v1';
+        const VISIT_UV_KEY = 'college_cards_visitor_counted_v1';
+        const pillEl = document.getElementById('uiVisitCounter');
+        const uvEl = document.getElementById('uiVisitUv');
+        const pvEl = document.getElementById('uiVisitPv');
+        if (!pillEl || !uvEl || !pvEl) return;
+
+        let alreadyCountedSession = false;
+        let hasVisitorFlag = false;
+        try {
+          alreadyCountedSession = sessionStorage.getItem(VISIT_SESSION_KEY) === '1';
+        } catch (_) {}
+        try {
+          hasVisitorFlag = localStorage.getItem(VISIT_UV_KEY) === '1';
+        } catch (_) {}
+
+        try {
+          const res = alreadyCountedSession
+            ? await fetch('/api/visits', { method: 'GET', cache: 'no-store' })
+            : await fetch('/api/visits', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ newVisitor: !hasVisitorFlag })
+              });
+
+          if (!res || !res.ok) return;
+          const data = await res.json();
+          if (!data || data.ok !== true) return;
+
+          const uv = Number(data.uv);
+          const pv = Number(data.pv);
+          if (!Number.isInteger(uv) || uv < 0 || !Number.isInteger(pv) || pv < 0) return;
+
+          if (!alreadyCountedSession) {
+            try { sessionStorage.setItem(VISIT_SESSION_KEY, '1'); } catch (_) {}
+            if (!hasVisitorFlag) {
+              try { localStorage.setItem(VISIT_UV_KEY, '1'); } catch (_) {}
+            }
+          }
+
+          uvEl.textContent = uv.toLocaleString('zh-CN');
+          pvEl.textContent = pv.toLocaleString('zh-CN');
+          pillEl.classList.add('is-ready');
+        } catch (_) {
+          // 离线或接口不可用时保持隐藏，不影响主功能
+        }
+      }
+
       // 初始化入口
       refreshAllUI();
       if (state.cards.length > 0) {
@@ -4984,7 +5082,11 @@
       }
       initPackInteraction();
       bindGlobalEvents();
+      initVisitCounter();
     })();
   </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ec9a5dd275b4371bc62e431d8821de4"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

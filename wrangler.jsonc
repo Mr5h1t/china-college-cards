@@ -1,7 +1,16 @@
 {
   "name": "china-college-cards",
+  "main": "worker.js",
   "compatibility_date": "2026-10-01",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "china-college-cards-db",
+      "database_id": "a9d9949b-6c06-494d-a06e-fe7ada67c5c2"
+    }
+  ]
 }
