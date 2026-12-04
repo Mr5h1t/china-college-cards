@@ -2136,7 +2136,7 @@
     </section>
 
     <footer class="notice-foot">
-      <div>注：学历大盘人数比例（专科 40.29% · 本科 49.90% · 硕士 8.09% · 博士 1.72%）参照教育部《2025年全国教育事业发展统计公报》；全量收录 <strong>2,952 所教育部备案普通高校</strong>（含标识码与省份性质，基于 MIT 开源项目 <code>roy-tian/cn-universities</code> 融合 2026 软科排名与 103 个标准专业目录），数据保存在浏览器本地 <code>localStorage</code>。</div>
+      <div>注：学历大盘人数比例（专科 40.29% · 本科 49.90% · 硕士 8.09% · 博士 1.72%）参照教育部《2025年全国教育事业发展统计公报》；全量收录 <strong>2,952 所教育部备案普通高校</strong>（含标识码与省份性质，基于 MIT 开源项目 <code>roy-tian/cn-universities</code> 融合 2026 软科排名与 103 个标准专业目录）。卡牌的院校与专业组合及专业评级由游戏规则模拟。存档保存在浏览器本地 <code>localStorage</code>。</div>
       <div style="margin-top:6px;font-weight:700;color:var(--ink-sub);">
         作者：<a href="https://github.com/Mr5h1t" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);text-decoration:none;border-bottom:1px dashed var(--accent);">GitHub @Mr5h1t</a>
         ·
@@ -3415,15 +3415,14 @@
         return majorObj.majorScore >= 72 ? { grade: 'B', bonus: -4 } : { grade: 'C', bonus: -7 };
       }
 
-      function generateCard(packId, level, forceExactSR, repeatCtx) {
-        let matrix = getEffectiveMatrix(packId, level);
-        if (forceExactSR) {
-          // 十连保底只保底 SR，绝不人为放大 SSR / UR 概率
-          const srOnly = matrix.filter(m => m.rarity === 'SR');
-          matrix = srOnly.length > 0 ? srOnly : matrix.filter(m => RARITY_RANK[m.rarity] >= 3);
-        }
+      function getGuaranteedMatrix(matrix) {
+        const srOnly = matrix.filter(item => item.rarity === 'SR');
+        return srOnly.length ? srOnly : matrix.filter(item => RARITY_RANK[item.rarity] >= 3);
+      }
 
-        const entry = rollWeightedItem(matrix);
+      function generateCard(packId, level, forceExactSR, repeatCtx) {
+        const matrix = getEffectiveMatrix(packId, level);
+        const entry = rollWeightedItem(forceExactSR ? getGuaranteedMatrix(matrix) : matrix);
         const { schoolObj, majorObj, tierDisplay, forceAdjust } = pickSchoolAndMajor(entry, packId);
         const traits = rollTraits(entry, packId, forceAdjust, majorObj, repeatCtx);
         recordTraitsForRepeat(traits, repeatCtx);
@@ -3717,17 +3716,51 @@
         };
       }
 
+      function validateSave(parsed) {
+        if (!parsed || !Array.isArray(parsed.cards)) throw new Error('缺少卡牌列表');
+        const candidate = { ...createDefaultState(), ...parsed };
+        const validInteger = value => Number.isSafeInteger(value) && value >= 0;
+        if (![candidate.exp, candidate.packs, candidate.totalOpened].every(validInteger) ||
+            !Number.isInteger(candidate.level) || candidate.level < 1 || candidate.level > MAX_LEVEL ||
+            typeof candidate.selectedPack !== 'string' || !Object.hasOwn(PACK_CONFIGS, candidate.selectedPack) ||
+            typeof candidate.demoUnlockAll !== 'boolean' ||
+            !Array.isArray(candidate.achievements) ||
+            !candidate.achievements.every(id => typeof id === 'string')) {
+          throw new Error('无效的游戏进度');
+        }
+
+        const optionalTextFields = [
+          'city', 'province', 'ownership', 'code', 'rkTag', 'majorGrade', 'category',
+          'scene', 'pitKey', 'grade', 'gradStatus', 'wish', 'packId'
+        ];
+        const ids = new Set();
+        for (const card of candidate.cards) {
+          if (!card || typeof card.uid !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(card.uid) ||
+              ids.has(card.uid) || !RARITY_ORDER.includes(card.rarity) ||
+              !Object.keys(REAL_DEGREE_SHARE).includes(card.degree) ||
+              !validInteger(card.serial) || !validInteger(card.createdAt) ||
+              !Number.isFinite(card.score) || typeof card.tier !== 'string' ||
+              typeof card.school !== 'string' || typeof card.major !== 'string' ||
+              !optionalTextFields.every(key => card[key] == null || typeof card[key] === 'string') ||
+              (card.fav != null && typeof card.fav !== 'boolean') ||
+              !card.stats || !STAT_KEYS.every(({ key }) => Number.isFinite(card.stats[key])) ||
+              !Array.isArray(card.traits) || !card.traits.every(trait =>
+                trait && ['neutral', 'positive', 'meme'].includes(trait.type) &&
+                typeof trait.text === 'string') ||
+              (card.scoreBreakdown != null && !['schoolScore', 'majorScore', 'degreeScore', 'statScore']
+                .every(key => Number.isFinite(card.scoreBreakdown[key])))) {
+            throw new Error('无效或重复的卡牌');
+          }
+          ids.add(card.uid);
+        }
+        return candidate;
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
-          return {
-            ...createDefaultState(),
-            ...parsed,
-            cards: Array.isArray(parsed.cards) ? parsed.cards : [],
-            achievements: Array.isArray(parsed.achievements) ? parsed.achievements : []
-          };
+          return validateSave(JSON.parse(raw));
         } catch (err) {
           return createDefaultState();
         }
@@ -3749,16 +3782,21 @@
         return 8 + (lv - 1) * 4;
       }
 
-      function addExp(amount) {
-        if (state.level >= MAX_LEVEL) return;
-        state.exp += amount;
-        while (state.level < MAX_LEVEL && state.exp >= expNeededForNextLevel(state.level)) {
-          state.exp -= expNeededForNextLevel(state.level);
-          state.level += 1;
-          showToast(`🎉 升级至 Lv.${state.level}！高稀有度概率小幅提升`);
+      function progressAfterDraw(amount) {
+        let { level, exp } = state;
+        exp += amount;
+        while (level < MAX_LEVEL && exp >= expNeededForNextLevel(level)) {
+          exp -= expNeededForNextLevel(level);
+          level += 1;
         }
-        if (state.level >= MAX_LEVEL) {
-          state.exp = 0;
+        return { level, exp: level < MAX_LEVEL ? exp : 0 };
+      }
+
+      function addExp(amount) {
+        const previousLevel = state.level;
+        Object.assign(state, progressAfterDraw(amount));
+        for (let level = previousLevel + 1; level <= state.level; level += 1) {
+          showToast(`🎉 升级至 Lv.${level}！高稀有度概率小幅提升`);
         }
       }
 
@@ -3972,7 +4010,7 @@
         const gradeClsMap = { 'A+': 'Ap', 'A': 'A', 'B+': 'Bp', 'B': 'B', 'C': 'C' };
         const rkBadgeHtml = card.rkTag ? `<span class="rk-badge">${escapeHtml(card.rkTag)}</span>` : '';
         const majorGradeHtml = card.majorGrade
-          ? `<span class="major-grade-pill major-grade-${gradeClsMap[card.majorGrade] || 'B'}">软科 ${escapeHtml(card.majorGrade)}</span>`
+          ? `<span class="major-grade-pill major-grade-${gradeClsMap[card.majorGrade] || 'B'}">模拟评级 ${escapeHtml(card.majorGrade)}</span>`
           : '';
         const mrzLines = window.CollegePixelArt ? window.CollegePixelArt.makeMrzLines(card) : ['', ''];
 
@@ -4290,38 +4328,51 @@
 
       function showProbModal() {
         const pack = PACK_CONFIGS[state.selectedPack];
-        const eff = getEffectiveMatrix(state.selectedPack, state.level);
-        const sum = summarizeMatrix(eff);
+        const singleLevel = progressAfterDraw(1).level;
+        const tenLevel = progressAfterDraw(10).level;
+        const single = summarizeMatrix(getEffectiveMatrix(state.selectedPack, singleLevel));
+        const tenMatrix = getEffectiveMatrix(state.selectedPack, tenLevel);
+        const ten = summarizeMatrix(tenMatrix);
+        const triggerChance = ((ten.byRarity.N + ten.byRarity.R) / 100) ** 9;
+        const guaranteed = getGuaranteedMatrix(tenMatrix);
+        const guaranteedTotal = guaranteed.reduce((total, item) => total + item.weight, 0);
+        const guaranteedRates = summarizeMatrix(guaranteed.map(item => ({
+          ...item, weight: item.weight / guaranteedTotal * 100
+        })));
+        // 只有第十张可能改用保底分布，因此按整批的十分之一加权。
+        const meanRate = (normal, pity) => normal + triggerChance / 10 * (pity - normal);
 
         const rRows = RARITY_ORDER.map(r => `
           <tr>
             <td><span class="rarity-pill rarity-${r}">${RARITY_LABEL[r]}</span></td>
-            <td><strong>${sum.byRarity[r].toFixed(2)}%</strong></td>
+            <td><strong>${single.byRarity[r].toFixed(2)}%</strong></td>
+            <td>${meanRate(ten.byRarity[r], guaranteedRates.byRarity[r]).toFixed(2)}%</td>
           </tr>
         `).join('');
 
         const dRows = ['专科', '本科', '硕士', '博士'].map(d => `
           <tr>
             <td><strong>${d}</strong></td>
-            <td>${sum.byDegree[d].toFixed(2)}%</td>
+            <td>${single.byDegree[d].toFixed(2)}%</td>
+            <td>${meanRate(ten.byDegree[d], guaranteedRates.byDegree[d]).toFixed(2)}%</td>
             <td style="color:var(--ink-sub);">${REAL_DEGREE_SHARE[d].toFixed(2)}%</td>
           </tr>
         `).join('');
 
         document.getElementById('modalProbBody').innerHTML = `
-          <p style="margin-top:0;">当前查看卡包：<strong>${escapeHtml(pack.name)}</strong>（当前等级：<strong>Lv.${state.level}</strong>，十连保底第 10 抽保底 <strong>SR</strong>，不会人为放大 SSR/UR 概率）</p>
+          <p style="margin-top:0;">当前查看卡包：<strong>${escapeHtml(pack.name)}</strong>（当前等级：<strong>Lv.${state.level}</strong>）。抽卡先结算经验，再用结算后的等级抽取。十连前九张均低于 SR 时，第十张保底 SR，触发概率约为 <strong>${(triggerChance * 100).toFixed(2)}%</strong>。十连列表示整批平均到每张卡的概率。</p>
           <h4 style="margin:8px 0 4px;">1. 当前稀有度掉率</h4>
           <table class="prob-table">
-            <thead><tr><th>稀有度</th><th>当前实际概率</th></tr></thead>
+            <thead><tr><th>稀有度</th><th>单抽（Lv.${singleLevel}）</th><th>十连平均（Lv.${tenLevel}）</th></tr></thead>
             <tbody>${rRows}</tbody>
           </table>
           <h4 style="margin:8px 0 4px;">2. 当前学历分布 vs 2025 教育部公报真实比例</h4>
           <table class="prob-table">
-            <thead><tr><th>学历层次</th><th>当前卡包概率</th><th>全国真实在校生占比（4,383.91万）</th></tr></thead>
+            <thead><tr><th>学历层次</th><th>单抽</th><th>十连平均</th><th>全国真实在校生占比（4,383.91万）</th></tr></thead>
             <tbody>${dRows}</tbody>
           </table>
           <p style="margin-bottom:0;color:var(--ink-sub);font-size:12px;">
-            注：在【在校生基础包】Lv.1 状态下，抽卡学历比例严格等于教育部《2025年全国教育事业发展统计公报》的真实专本硕博分布；若只想抽高考统招专/本科，请选择【高考统招志愿包】。
+            注：【在校生基础包】按 Lv.1 概率单抽时，学历比例等于教育部《2025年全国教育事业发展统计公报》的真实专本硕博分布；若只想抽高考统招专/本科，请选择【高考统招志愿包】。
           </p>
         `;
         openModal('modalProb');
@@ -4350,7 +4401,7 @@
 
         const b = card.scoreBreakdown;
         const rkLabel = card.rkTag ? `(${escapeHtml(card.rkTag)})` : '';
-        const mgLabel = (b && b.majorGrade) ? `(软科${escapeHtml(b.majorGrade)})` : '';
+        const mgLabel = (b && b.majorGrade) ? `（模拟评级 ${escapeHtml(b.majorGrade)}）` : '';
         const breakdownHtml = b
           ? `<div style="font-size:11px;opacity:0.9;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,0.25);">综合评分构成：院校${rkLabel} <b>${b.schoolScore}</b>×44% + 专业${mgLabel} <b>${b.majorScore}</b>×30% + 学历 <b>${b.degreeScore}</b>×14% + 六维表现 <b>${b.statScore}</b>×12%</div>`
           : '';
@@ -4562,7 +4613,7 @@
 
         ctx.fillStyle = '#1e293b';
         ctx.font = `800 22px ${fontSans}`;
-        const majorLine = `${card.major}${card.majorGrade ? ' · 软科 ' + card.majorGrade : ''}`;
+        const majorLine = `${card.major}${card.majorGrade ? ' · 模拟评级 ' + card.majorGrade : ''}`;
         const majorLines = wrapCanvasText(ctx, majorLine, infoMaxW).slice(0, 2);
         majorLines.forEach(ml => {
           ctx.fillText(ml, infoX, ryCursor);
@@ -4995,20 +5046,26 @@
         document.getElementById('btnImportSave').addEventListener('click', () => {
           const text = document.getElementById('saveJsonArea').value.trim();
           if (!text) return;
+          let candidate;
           try {
-            const parsed = JSON.parse(text);
-            if (!parsed || !Array.isArray(parsed.cards)) {
-              throw new Error('格式无效');
-            }
-            state = { ...createDefaultState(), ...parsed };
-            saveState();
-            refreshAllUI();
-            renderSingleCard(state.cards[0] || null);
-            closeModal('modalSettings');
-            showToast('存档导入成功！');
-          } catch (err) {
-            showToast('导入失败：请检查 JSON 格式是否正确');
+            candidate = validateSave(JSON.parse(text));
+          } catch (_) {
+            showToast('导入失败：请检查存档格式和卡牌字段');
+            return;
           }
+
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(candidate));
+          } catch (_) {
+            showToast('导入失败：无法写入浏览器存储，原存档已保留');
+            return;
+          }
+
+          state = candidate;
+          refreshAllUI();
+          renderSingleCard(state.cards[0] || null);
+          closeModal('modalSettings');
+          showToast('存档导入成功！');
         });
 
         document.getElementById('btnResetSave').addEventListener('click', () => {
