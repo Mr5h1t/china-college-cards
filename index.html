@@ -417,15 +417,50 @@
       user-select: none;
     }
 
-    .pack-3d.shaking {
-      animation: packRip 0.48s ease forwards;
+    @media (prefers-reduced-motion: no-preference) {
+      .pack-foil::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 34%, #fff9 48%, transparent 52%, #fff5 55%, transparent 65%);
+        animation: foilPass 5s ease-in-out infinite;
+      }
+
+      @keyframes foilPass {
+        0%, 60% { transform: translateX(-110%); }
+        94%, 100% { transform: translateX(110%); }
+      }
+
+      .ten-item {
+        animation: dealCard 420ms cubic-bezier(.2,.8,.25,1) var(--deal-delay) backwards;
+      }
+
+      @keyframes dealCard {
+        from { opacity: 0; transform: perspective(600px) translateY(24px) rotateY(-85deg) scale(.86); }
+        72% { opacity: 1; transform: perspective(600px) translateY(-3px) rotateY(6deg); }
+        to { transform: none; }
+      }
+
+      #singleCardContainer .archive-card {
+        animation-name: unpackCard;
+        animation-delay: 140ms;
+        animation-fill-mode: backwards;
+      }
+
+      @keyframes unpackCard {
+        from { opacity: 0; transform: translateY(32px) rotateY(-84deg) scale(.8); }
+        65% { opacity: 1; transform: translateY(-6px) rotateY(5deg) scale(1.01); }
+        to { transform: none; }
+      }
     }
 
-    @keyframes packRip {
-      0% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.04) rotate(-2deg); }
-      50% { transform: scale(1.08) rotate(2deg); filter: brightness(1.15); }
-      100% { transform: scale(0.95) translateY(-10px); opacity: 0.7; }
+    .seal-spark {
+      position: absolute;
+      pointer-events: none;
+      top: 16%;
+      width: 9px;
+      height: 9px;
+      clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
     }
 
     .pack-shell {
@@ -1954,6 +1989,13 @@
         text-align: center;
       }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .archive-card, .archive-card::before, .archive-card::after,
+      .pack-3d, .modal-backdrop * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2136,7 +2178,7 @@
     </section>
 
     <footer class="notice-foot">
-      <div>注：学历大盘人数比例（专科 40.29% · 本科 49.90% · 硕士 8.09% · 博士 1.72%）参照教育部《2025年全国教育事业发展统计公报》；全量收录 <strong>2,952 所教育部备案普通高校</strong>（含标识码与省份性质，基于 MIT 开源项目 <code>roy-tian/cn-universities</code> 融合 2026 软科排名与 103 个标准专业目录）。卡牌的院校与专业组合及专业评级由游戏规则模拟。存档保存在浏览器本地 <code>localStorage</code>。</div>
+      <div>注：学历大盘人数比例（专科 40.29% · 本科 49.90% · 硕士 8.09% · 博士 1.72%）参照教育部《2025年全国教育事业发展统计公报》；全量收录 <strong>2,952 所教育部备案普通高校</strong>（含标识码与省份性质，基于 MIT 开源项目 <code>roy-tian/cn-universities</code>，名单截至 2026 年 6 月 17 日）。专业组合、硕博培养方向与评级为游戏模拟，招生信息以各校当年目录为准。存档保存在浏览器本地 <code>localStorage</code>。</div>
       <div style="margin-top:6px;font-weight:700;color:var(--ink-sub);">
         作者：<a href="https://github.com/Mr5h1t" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);text-decoration:none;border-bottom:1px dashed var(--accent);">GitHub @Mr5h1t</a>
         ·
@@ -2294,12 +2336,12 @@
         { degree: '专科', rarity: 'SR', tierKey: 'vocational_ace', weight: 0.29, desc: '顶流双高专科王牌专业' },
 
         { degree: '本科', rarity: 'N', tierKey: 'undergrad_private', weight: 19.00, desc: '民办/职业本科/公办普通本科' },
-        { degree: '本科', rarity: 'R', tierKey: 'undergrad_public', weight: 24.00, desc: '公办一本/省重点本科' },
+        { degree: '本科', rarity: 'R', tierKey: 'undergrad_public', weight: 24.00, desc: '普通本科 / 省重点' },
         { degree: '本科', rarity: 'SR', tierKey: 'undergrad_211', weight: 5.95, desc: '211 / 双一流建设高校本科' },
         { degree: '本科', rarity: 'SSR', tierKey: 'undergrad_985', weight: 0.90, desc: '985 重点高校本科' },
         { degree: '本科', rarity: 'UR', tierKey: 'undergrad_c9', weight: 0.05, desc: 'C9 顶尖名校本科' },
 
-        { degree: '硕士', rarity: 'R', tierKey: 'master_normal', weight: 5.00, desc: '公办一本/双非硕士' },
+        { degree: '硕士', rarity: 'R', tierKey: 'master_normal', weight: 5.00, desc: '公办本科院校硕士' },
         { degree: '硕士', rarity: 'SR', tierKey: 'master_211', weight: 2.66, desc: '211 / 双一流硕士' },
         { degree: '硕士', rarity: 'SSR', tierKey: 'master_985', weight: 0.40, desc: '985 硕士 / 逆袭神卡' },
         { degree: '硕士', rarity: 'UR', tierKey: 'master_c9', weight: 0.03, desc: 'C9 顶尖名校硕士' },
@@ -2376,7 +2418,7 @@
       };
 
       /* =========================================================
-         二、全量 2,952 所教育部备案普通高校解码与标准专业目录（103个）
+         二、全量 2,952 所教育部备案普通高校解码与专业样本
          ========================================================= */
       function buildFullSchoolsDB() {
         const db = {
@@ -2388,16 +2430,15 @@
         if (!raw || !Array.isArray(raw.rows)) {
           return db;
         }
-        const { groups, tiers, rks, provinces, ownerships, rows, overrides } = raw;
+        const { groups, tiers, provinces, ownerships, rows, overrides } = raw;
         for (let i = 0; i < rows.length; i++) {
-          const [grpIdx, name, city, tierIdx, rkIdx, schoolScore, kind, code, provIdx, ownIdx] = rows[i];
+          const [grpIdx, name, city, tierIdx, , schoolScore, kind, code, provIdx, ownIdx] = rows[i];
           const grp = groups[grpIdx];
           if (!db[grp]) continue;
           const obj = {
             name,
             city,
             tier: tiers[tierIdx],
-            rkTag: rks[rkIdx],
             schoolScore,
             kind,
             code: code || '',
@@ -2420,7 +2461,7 @@
       const SCHOOLS_DB = buildFullSchoolsDB();
 
       /**
-       * 教育部标准专业目录数据库（共 103 个规范名称：71 个本科专业 + 32 个高职专科专业）
+       * 游戏专业样本，专科条目使用 isVocOnly 标记
        * scene: 'tech' | 'med' | 'lab' | 'biz' | 'arts' | 'civil' | 'voc'
        * isPit: 是否属于网梗“天坑专业”（生化环材/土木）
        */
@@ -2541,7 +2582,7 @@
         { name: '畜牧兽医', category: '农林牧渔大类 · 高职', scene: 'lab', sub: 'agri', majorScore: 74, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 2, hair: 4, sleep: 2, wealth: 4, social: 6, job: 12 } },
         { name: '园林技术', category: '农林牧渔大类 · 高职', scene: 'lab', sub: 'agri', majorScore: 66, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 2, hair: 6, sleep: 6, wealth: 0, social: 6, job: 2 } },
         { name: '数字媒体艺术设计', category: '文化艺术大类 · 高职', scene: 'arts', sub: 'art', majorScore: 70, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 2, hair: -4, sleep: -6, wealth: 2, social: 8, job: 4 } },
-        { name: '动漫制作技术', category: '文化艺术大类 · 高职', scene: 'arts', sub: 'art', majorScore: 69, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 0, hair: -6, sleep: -8, wealth: 2, social: 8, job: 4 } },
+        { name: '动漫制作技术', category: '电子与信息大类 · 高职', scene: 'arts', sub: 'art', majorScore: 69, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 0, hair: -6, sleep: -8, wealth: 2, social: 8, job: 4 } },
         { name: '体育运营与管理', category: '教育与体育大类 · 高职', scene: 'arts', sub: 'sport', majorScore: 68, isVocOnly: true, isVocAce: false, isPit: false, mod: { gpa: 0, hair: 8, sleep: 8, wealth: 2, social: 14, job: 4 } }
       ];
 
@@ -2879,33 +2920,45 @@
       /* =========================================================
          四、卡牌生成引擎（严格校验硕博授权点与真实开设专业边界）
          ========================================================= */
-      // 真实拥有博士学位授权资格的公办双非省重点大学白名单（与 C9/985/211/双一流共同组成真实博士池）
-      const PHD_ELIGIBLE_PUB_NAMES = new Set([
-        '深圳大学', '杭州电子科技大学', '重庆邮电大学', '南京邮电大学', '江苏大学',
-        '浙江工业大学', '广东工业大学', '昆明理工大学', '燕山大学', '湘潭大学',
-        '青岛大学', '成都理工大学', '东北电力大学', '南京工业大学', '上海理工大学',
-        '南方医科大学', '浙江财经大学', '福建师范大学', '首都医科大学', '首都经济贸易大学',
-        '河北大学', '河北医科大学', '河北师范大学', '河北农业大学', '山西医科大学',
-        '山西师范大学', '山西农业大学', '山西财经大学', '内蒙古农业大学', '内蒙古师范大学',
-        '沈阳工业大学', '沈阳航空航天大学', '沈阳农业大学', '中国医科大学', '东北财经大学',
-        '大连医科大学', '长春理工大学', '吉林农业大学', '东北石油大学', '黑龙江大学',
-        '哈尔滨医科大学', '黑龙江中医药大学', '江苏师范大学', '扬州大学', '徐州医科大学',
-        '南京信息工程大学', '中国计量大学', '浙江工商大学', '浙江中医药大学', '温州医科大学',
-        '安徽医科大学', '安徽师范大学', '安徽农业大学', '安徽理工大学', '福建农林大学',
-        '福建医科大学', '集美大学', '华侨大学', '江西财经大学', '江西师范大学',
-        '江西农业大学', '江西理工大学', '山东师范大学', '山东农业大学', '山东科技大学',
-        '山东财经大学', '山东第一医科大学', '河南大学', '河南农业大学', '河南师范大学',
-        '河南理工大学', '湖北大学', '武汉科技大学', '湖北工业大学', '三峡大学',
-        '长江大学', '长沙理工大学', '湖南农业大学', '湖南科技大学', '湖南中医药大学',
-        '广东外语外贸大学', '广东海洋大学', '广州大学', '汕头大学', '广西医科大学',
-        '广西师范大学', '桂林电子科技大学', '桂林理工大学', '重庆医科大学', '西南政法大学',
-        '西南石油大学', '四川师范大学', '西南科技大学', '昆明医科大学', '云南农业大学',
-        '云南师范大学', '陕西科技大学', '西北政法大学', '西安建筑科技大学', '西安理工大学',
-        '陕西中医药大学', '兰州理工大学', '西北师范大学', '新疆农业大学', '新疆医科大学',
-        '浙江师范大学', '青岛科技大学', '辽宁师范大学', '哈尔滨理工大学', '重庆交通大学',
-        '西安工业大学', '中北大学', '天津师范大学', '天津工业大学', '天津财经大学',
-        '长春工业大学', '河北科技大学', '华北理工大学', '北京工商大学', '北京建筑大学'
+      // 新专业沿用相近方向的游戏属性，开设范围单独限制。
+      const specialtySchools = new Map();
+      function addSpecialty(name, category, template, schools) {
+        const base = MAJORS_DB.find(m => m.name === template);
+        MAJORS_DB.push({ ...base, name, category });
+        specialtySchools.set(name, new Set(schools));
+      }
+      addSpecialty('考古学', '历史学 · 历史学类', '历史学', ['北京大学', '吉林大学', '西北大学', '四川大学']);
+      addSpecialty('生态学', '理学 · 生物科学类', '生物科学', ['中山大学', '兰州大学', '云南大学']);
+      addSpecialty('光电信息科学与工程', '工学 · 电子信息类', '电子信息工程', ['华中科技大学', '浙江大学', '天津大学', '长春理工大学']);
+      addSpecialty('纺织工程', '工学 · 纺织类', '生物科学', ['东华大学', '青岛大学', '天津工业大学', '江南大学']);
+      addSpecialty('铁道交通运营管理', '交通运输大类 · 高职', '城市轨道交通运营管理',
+        ['天津铁道职业技术学院', '武汉铁路职业技术学院', '郑州铁路职业技术学院']);
+      specialtySchools.set('现代殡葬技术与管理', new Set(['长沙民政职业技术学院', '武汉民政职业学院']));
+
+      // 按学校列举游戏可选研究生方向。模板只提供数值、场景和词条属性。
+      const graduatePrograms = new Map();
+      function addGraduateProgram(name, template, schools, degrees = ['硕士', '博士']) {
+        const base = MAJORS_DB.find(m => m.name === template);
+        for (const school of schools) {
+          if (!graduatePrograms.has(school)) graduatePrograms.set(school, []);
+          for (const degree of degrees) {
+            graduatePrograms.get(school).push({ ...base, name, degree, category: degree + ' · 模拟研究方向' });
+          }
+        }
+      }
+      addGraduateProgram('计算机科学与技术', '计算机科学与技术', [
+        '清华大学', '北京大学', '浙江大学', '上海交通大学', '哈尔滨工业大学', '南京大学', '中国科学技术大学',
+        '复旦大学', '西安交通大学', '华中科技大学', '武汉大学', '北京航空航天大学', '北京邮电大学',
+        '西安电子科技大学', '北京交通大学', '深圳大学', '杭州电子科技大学', '重庆邮电大学'
       ]);
+      addGraduateProgram('数学', '数学与应用数学', ['北京大学', '复旦大学', '南开大学', '山东大学', '湘潭大学', '首都师范大学']);
+      addGraduateProgram('物理学', '物理学', ['中国科学技术大学', '南京大学', '北京大学', '兰州大学', '山西大学']);
+      addGraduateProgram('控制科学与工程', '自动化', ['浙江大学', '清华大学', '哈尔滨工业大学', '东北大学', '北京科技大学', '浙江工业大学']);
+      addGraduateProgram('临床医学', '临床医学', ['上海交通大学', '复旦大学', '四川大学', '中山大学', '华中科技大学', '北京协和医学院', '首都医科大学', '南方医科大学']);
+      addGraduateProgram('法学', '法学', ['中国人民大学', '北京大学', '中国政法大学', '西南政法大学']);
+      addGraduateProgram('电气工程', '电气工程及其自动化', ['西安交通大学', '清华大学', '华北电力大学', '华中科技大学']);
+      addGraduateProgram('电子信息', '电子信息工程', ['清华大学', '浙江大学', '电子科技大学', '北京邮电大学', '深圳大学'], ['硕士']);
+      addGraduateProgram('金融', '金融学', ['复旦大学', '中国人民大学', '上海财经大学', '中央财经大学', '东北财经大学'], ['硕士']);
 
       // 真实开设有医学门类专业的综合大学白名单（不含单纯理工/财经/政法/师范）
       const MED_CAPABLE_SCHOOLS = new Set([
@@ -3047,108 +3100,65 @@
         return true;
       }
 
-      function applySchoolMajorFilters(pool, schoolObj, degree, strictNoFallback) {
-        let filtered = pool;
-        const hasExplicit =
-          (schoolObj.allowedMajors && schoolObj.allowedMajors.length > 0) ||
-          (schoolObj.allowedScenes && schoolObj.allowedScenes.length > 0) ||
-          (schoolObj.excludeScenes && schoolObj.excludeScenes.length > 0) ||
-          (schoolObj.excludeMajors && schoolObj.excludeMajors.length > 0);
+      function eligibleMajors(school, degree) {
+        if (degree === '硕士' || degree === '博士') {
+          return (graduatePrograms.get(school.name) || []).filter(m => m.degree === degree);
+        }
+        return MAJORS_DB.filter(m => {
+          if (Boolean(m.isVocOnly) !== (degree === '专科')) return false;
+          if (school.excludeMajors?.includes(m.name) || school.excludeScenes?.includes(m.scene)) return false;
+          if (school.allowedMajors && !school.allowedMajors.includes(m.name)) return false;
+          if (school.allowedScenes && !school.allowedScenes.includes(m.scene)) return false;
+          const schools = specialtySchools.get(m.name);
+          if (schools) return schools.has(school.name);
+          if (/^(铁道|城市轨道)/.test(m.name) && !/铁路|铁道|轨道交通|交通职业/.test(school.name)) return false;
+          if (m.name === '飞机机电设备维修' && !/航空|民航|飞机/.test(school.name)) return false;
+          if (m.name === '飞行器设计与工程' && !/航空|航天/.test(school.name) &&
+              !['哈尔滨工业大学', '西北工业大学', '南京理工大学', '北京理工大学'].includes(school.name)) return false;
+          if (m.scene === 'med' && !m.isVocOnly && school.kind !== 'med' &&
+              !school.aPlusMajors?.includes(m.name) && !school.allowedMajors?.includes(m.name)) return false;
+          if (!isDomainAllowedForSchool(m, school)) return false;
+          if (school.aPlusMajors?.includes(m.name)) return true;
+          return Boolean(school.allowedMajors || school.allowedScenes) || matchByKind(m, school, degree);
+        });
+      }
 
-        if (schoolObj.allowedMajors && schoolObj.allowedMajors.length > 0) {
-          const m1 = filtered.filter(m => schoolObj.allowedMajors.includes(m.name));
-          if (strictNoFallback || m1.length > 0) filtered = m1;
-        }
-        if (schoolObj.allowedScenes && schoolObj.allowedScenes.length > 0) {
-          const m2 = filtered.filter(m => schoolObj.allowedScenes.includes(m.scene));
-          if (strictNoFallback || m2.length > 0) filtered = m2;
-        }
-        if (schoolObj.excludeScenes && schoolObj.excludeScenes.length > 0) {
-          const m3 = filtered.filter(m => !schoolObj.excludeScenes.includes(m.scene));
-          if (strictNoFallback || m3.length > 0) filtered = m3;
-        }
-        if (schoolObj.excludeMajors && schoolObj.excludeMajors.length > 0) {
-          const m4 = filtered.filter(m => !schoolObj.excludeMajors.includes(m.name));
-          if (strictNoFallback || m4.length > 0) filtered = m4;
-        }
-        if (!hasExplicit && schoolObj.kind) {
-          const m5 = filtered.filter(m => matchByKind(m, schoolObj, degree));
-          if (strictNoFallback || m5.length > 0) filtered = m5;
-        }
-        // 无论是否配置了 overrides，始终经过学科专属域总闸门，防止精校校误吸入农/体/医/艺
-        const m6 = filtered.filter(m => isDomainAllowedForSchool(m, schoolObj));
-        if (strictNoFallback || m6.length > 0) filtered = m6;
+      const schoolGroups = {
+        vocational_normal: SCHOOLS_DB.vocational_normal,
+        vocational_top: SCHOOLS_DB.vocational_top,
+        vocational_ace: SCHOOLS_DB.vocational_top,
+        undergrad_private: SCHOOLS_DB.private_undergrad,
+        undergrad_public: SCHOOLS_DB.public_undergrad,
+        undergrad_211: SCHOOLS_DB.s211,
+        undergrad_985: SCHOOLS_DB.s985,
+        undergrad_c9: SCHOOLS_DB.c9,
+        master_normal: SCHOOLS_DB.public_undergrad,
+        master_211: SCHOOLS_DB.s211,
+        master_985: SCHOOLS_DB.s985,
+        master_c9: SCHOOLS_DB.c9,
+        phd_normal: SCHOOLS_DB.public_undergrad,
+        phd_985_211: [...SCHOOLS_DB.s985, ...SCHOOLS_DB.s211],
+        phd_c9: SCHOOLS_DB.c9
+      };
 
-        return filtered;
+      const drawPools = new Map();
+      function getDrawPool(entry) {
+        const key = entry.tierKey;
+        if (!drawPools.has(key)) {
+          const pool = schoolGroups[key].map(school => ({
+            schoolObj: school,
+            majors: eligibleMajors(school, entry.degree)
+          })).filter(item => item.majors.length);
+          drawPools.set(key, pool);
+        }
+        return drawPools.get(key);
       }
 
       function pickSchoolAndMajor(entry, packId) {
         const tk = entry.tierKey;
-        let schoolObj;
-        let majorPool = [];
+        const { schoolObj, majors } = pickRandom(getDrawPool(entry));
+        let majorPool = majors;
         let forceAdjust = false;
-
-        const masterPubPool = SCHOOLS_DB.public_undergrad.filter(
-          s => !/职业|应用技术|应用科学|洛桑|比勒费尔德|联合|学院/.test(s.name) && s.tier !== '中外合作办学本科'
-        );
-        const phdPubPool = SCHOOLS_DB.public_undergrad.filter(s => PHD_ELIGIBLE_PUB_NAMES.has(s.name));
-
-        // 选择院校（硕博池严格限定于真实具备硕士/博士学位授权资格的高校）
-        switch (tk) {
-          case 'vocational_normal':
-            schoolObj = pickRandom(SCHOOLS_DB.vocational_normal);
-            majorPool = MAJORS_DB.filter(m => m.isVocOnly);
-            break;
-          case 'vocational_top':
-          case 'vocational_ace':
-            schoolObj = pickRandom(SCHOOLS_DB.vocational_top);
-            majorPool = MAJORS_DB.filter(m => m.isVocOnly);
-            break;
-          case 'undergrad_private':
-            schoolObj = pickRandom(SCHOOLS_DB.private_undergrad);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          case 'undergrad_public':
-            schoolObj = pickRandom(SCHOOLS_DB.public_undergrad);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          case 'master_normal':
-            schoolObj = pickRandom(masterPubPool.length > 0 ? masterPubPool : SCHOOLS_DB.s211);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          case 'undergrad_211':
-          case 'master_211':
-            schoolObj = pickRandom(SCHOOLS_DB.s211);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          case 'undergrad_985':
-          case 'master_985':
-            schoolObj = pickRandom(SCHOOLS_DB.s985);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          case 'undergrad_c9':
-          case 'master_c9':
-            schoolObj = pickRandom(SCHOOLS_DB.c9);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          case 'phd_normal':
-            schoolObj = pickRandom([...phdPubPool, ...SCHOOLS_DB.s211]);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          case 'phd_985_211':
-            schoolObj = pickRandom([...SCHOOLS_DB.s985, ...SCHOOLS_DB.s211]);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          case 'phd_c9':
-            schoolObj = pickRandom(SCHOOLS_DB.c9);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-            break;
-          default:
-            schoolObj = pickRandom(SCHOOLS_DB.public_undergrad);
-            majorPool = MAJORS_DB.filter(m => !m.isVocOnly);
-        }
-
-        majorPool = applySchoolMajorFilters(majorPool, schoolObj, entry.degree, false);
 
         // C9 UR 与双高王牌高职优先匹配该校内的热门或王牌专业
         if ((tk === 'undergrad_c9' || tk === 'master_c9') && entry.rarity === 'UR') {
@@ -3165,7 +3175,7 @@
 
         // 高考志愿盲盒包：仅本科触发服从调剂判定，且严格遵守本校学科限制
         if (packId === 'gaokao' && entry.degree === '本科' && entry.rarity !== 'UR' && majorObj.isHot && Math.random() < 0.28) {
-          const legalPits = applySchoolMajorFilters(MAJORS_DB.filter(m => m.isPit), schoolObj, entry.degree, true);
+          const legalPits = majors.filter(m => m.isPit);
           if (legalPits.length > 0) {
             majorObj = pickRandom(legalPits);
             forceAdjust = true;
@@ -3388,12 +3398,10 @@
         return generic.length > 0 ? pickRandom(generic).text : pool[0].text;
       }
 
-      // 软科中国大学专业排名评级（A+ 前2%、A 前10%、B+ 前30%、B 前50%、C 其余）
+      // 游戏评级，A+ 仅限单校配置的专业
       function evalMajorRankGrade(schoolObj, majorObj) {
         const sScore = schoolObj.schoolScore || 60;
-        const isAPlusHit =
-          (schoolObj.aPlusMajors && schoolObj.aPlusMajors.includes(majorObj.name)) ||
-          (majorObj.isVocAce && sScore >= 47);
+        const isAPlusHit = schoolObj.aPlusMajors?.includes(majorObj.name);
 
         if (isAPlusHit) {
           return { grade: 'A+', bonus: 8 };
@@ -3497,7 +3505,7 @@
           ownership: schoolObj.ownership || '',
           code: schoolObj.code || '',
           tier: tierDisplay,
-          rkTag: schoolObj.rkTag || '软科在榜',
+          rkTag: '模拟档案',
           major: majorObj.name,
           majorGrade,
           category: majorObj.category,
@@ -3834,7 +3842,10 @@
       let confettiParticles = [];
       let confettiAnimId = null;
 
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
       function fireConfetti(isUR) {
+        if (reducedMotion.matches) return;
         const canvas = document.getElementById('confettiCanvas');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
@@ -4112,6 +4123,7 @@
       function bindCardTiltEffect(cardEl) {
         if (!cardEl || (cardEl.dataset.rarity !== 'UR' && cardEl.dataset.rarity !== 'SSR')) return;
         cardEl.addEventListener('pointermove', e => {
+          if (reducedMotion.matches) return;
           const rect = cardEl.getBoundingClientRect();
           const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
           const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
@@ -4229,15 +4241,45 @@
       /* =========================================================
          十、抽卡流程执行
          ========================================================= */
+      function animateOpening(rarity) {
+        const pack = document.getElementById('pack3d');
+        if (reducedMotion.matches || !pack.animate) return;
+
+        // 连续开包时复用同一个卡包，及时清掉上一轮的粒子。
+        pack.querySelectorAll('.seal-spark').forEach(spark => spark.remove());
+        const shell = document.getElementById('packShell');
+        shell.getAnimations().forEach(animation => animation.cancel());
+        shell.animate([
+          { transform: 'scale(1)' },
+          { transform: 'translateY(5px) scale(.96) rotate(-2deg)', offset: .25 },
+          { transform: 'translateY(-9px) scale(1.04) rotate(1deg)', offset: .48 },
+          { transform: 'none' }
+        ], { duration: 480, easing: 'ease-out' });
+
+        const count = 8 + RARITY_RANK[rarity] * 3;
+        for (let i = 0; i < count; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'seal-spark';
+          spark.setAttribute('aria-hidden', 'true');
+          spark.style.left = (6 + 84 * i / (count - 1)) + '%';
+          spark.style.background = i % 2 ? '#fcd34d' : 'var(--' + rarity.toLowerCase() + '-color)';
+          pack.appendChild(spark);
+          const distance = 30 + Math.random() * 65;
+          const drift = (Math.random() - .5) * 38;
+          const flight = spark.animate([
+            { opacity: 0, transform: 'scale(.2)' },
+            { opacity: 1, transform: 'translateY(-14px) scale(1.6)', offset: .25 },
+            { opacity: 0, transform: `translate(${drift}px, -${distance}px) rotate(140deg) scale(.4)` }
+          ], { duration: 550, delay: 100 + i * 6, fill: 'backwards', easing: 'ease-out' });
+          flight.onfinish = () => spark.remove();
+        }
+      }
+
       function openSinglePack() {
         if (state.packs < 1) {
           showToast('卡包用完了！请点击右上角【+10 补给】免费领取');
           return;
         }
-        const packEl = document.getElementById('pack3d');
-        packEl.classList.add('shaking');
-        setTimeout(() => packEl.classList.remove('shaking'), 480);
-
         state.packs -= 1;
         state.totalOpened += 1;
         addExp(1);
@@ -4249,11 +4291,12 @@
         saveState();
         refreshAllUI();
         renderSingleCard(card);
+        animateOpening(card.rarity);
 
         if (window.innerWidth <= 900) {
           setTimeout(() => {
             const box = document.getElementById('singleCardContainer');
-            if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (box) box.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
           }, 120);
         }
 
@@ -4301,8 +4344,8 @@
 
         // 打开十连结果弹窗
         const grid = document.getElementById('tenResultGrid');
-        grid.innerHTML = batch.map(c => `
-          <button type="button" class="ten-item" data-rarity="${c.rarity}" data-detail-uid="${c.uid}">
+        grid.innerHTML = batch.map((c, index) => `
+          <button type="button" class="ten-item" style="--deal-delay:${90 + index * 65}ms" data-rarity="${c.rarity}" data-detail-uid="${c.uid}">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="rarity-pill rarity-${c.rarity}" style="font-size:10px;padding:2px 6px;">${c.rarity}</span>
               <span style="font-size:11px;font-weight:800;">${c.score}分</span>
@@ -4850,7 +4893,7 @@
 
         // 鼠标在卡包主体上轻微 3D 倾斜
         pack3d.addEventListener('pointermove', e => {
-          if (dragging) return;
+          if (dragging || reducedMotion.matches) return;
           const rect = pack3d.getBoundingClientRect();
           const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
           const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
@@ -5020,7 +5063,7 @@
           const backBtn = e.target.closest('[data-back-pack]');
           if (backBtn) {
             const packCol = document.querySelector('.pack-column');
-            if (packCol) packCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (packCol) packCol.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
             return;
           }
 
