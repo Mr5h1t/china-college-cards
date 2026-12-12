@@ -1,0 +1,99 @@
+name: PR checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check scripts and school identifiers
+        run: |
+          node --check worker.js
+          node --check pixel-art.js
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          global.window = {};
+          require('./schools-data.js');
+          const { rows, groups } = window.CHINA_SCHOOLS_FULL;
+          assert.ok(rows.length >= 2952, 'School dataset shrank unexpectedly');
+          const codes = new Set();
+          for (const [group, name, city, , , , , code] of rows) {
+            assert.ok(groups[group] && name && city, 'Incomplete school record');
+            assert.match(code, /^\d{10}$/);
+            assert.ok(!codes.has(code), 'Duplicate school code ' + code);
+            codes.add(code);
+          }
+          JS
+      - name: Install browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cards-test" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/cards-test/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test all four packs, guaranteed rarity and saved cards
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/cards-test/node_modules"
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const { chromium } = require('playwright');
+          async function checkGame() {
+            const browser = await chromium.launch();
+            try {
+              const page = await browser.newPage();
+              const errors = [];
+              page.on('pageerror', error => errors.push(error.message));
+              const files = ['index.html', 'schools-data.js', 'pixel-art.js'];
+              await page.route('**/*', route => {
+                const file = new URL(route.request().url()).pathname.slice(1);
+                return files.includes(file) ? route.fulfill({ path: file }) : route.abort();
+              });
+              await page.goto('http://localhost/index.html');
+              await page.check('#chkDemoUnlock');
+              const readCards = () => page.evaluate(() =>
+                JSON.parse(localStorage.getItem('college_cards_4384w_v1')).cards
+              );
+              const degrees = {
+                base: ['专科', '本科', '硕士', '博士'],
+                gaokao: ['专科', '本科'],
+                kaoyan: ['硕士'],
+                research: ['硕士', '博士']
+              };
+              let total = 0;
+              for (const [pack, allowed] of Object.entries(degrees)) {
+                await page.click('#btnRefillPacks');
+                await page.click('[data-pack-id="' + pack + '"]');
+                await page.click('#btnDrawTen');
+                await page.click('[data-close-modal="modalTen"]');
+                total += 10;
+                const cards = await readCards();
+                assert.equal(cards.length, total);
+                const batch = cards.slice(0, 10);
+                assert.ok(batch.every(c => c.school && c.major && allowed.includes(c.degree)), pack);
+                assert.ok(batch.some(c => ['SR', 'SSR', 'UR'].includes(c.rarity)), pack);
+              }
+              await page.reload();
+              await page.click('[data-tab="collection"]');
+              await page.waitForSelector('#collectionGrid .mini-card');
+              assert.equal((await readCards()).length, total);
+              assert.deepEqual(errors, []);
+            } finally {
+              await browser.close();
+            }
+          }
+          checkGame().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          JS
