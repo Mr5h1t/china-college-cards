@@ -1,33 +1,87 @@
-# 4384万分之一 · 中国高校与专业档案卡（Demo）
+# 4384万分之一 · China College Cards
 
-这是一个仿《1000亿分之一》（`100bcards.com`）风格的**纯前端零依赖**网页抽卡模拟游戏 Demo。
+**[在线抽卡 · Play now](https://cards.mrshitsun.com/)**　[简体中文](#简体中文) · [English](#english)
 
-## 玩法特色
+## 简体中文
 
-1. **参照真实统计底盘**：基础卡包以教育部《2025年全国教育事业发展统计公报》中 **4,383.91 万**常规在校大学生（普通/职业本专科 + 硕博研究生）分布为底盘：
-   - 高职（专科）：`40.29%`
-   - 本科（普通 + 职业本科）：`49.90%`
-   - 硕士研究生：`8.09%`
-   - 博士研究生：`1.72%`
-2. **全量 2,952 所高校 + 游戏模拟评分（`N` / `R` / `SR` / `SSR` / `UR`）**：基于 MIT 开源项目 `roy-tian/cn-universities` 收录教育部公布的全部 **2,952 所**普通高等学校（含学校标识码、省份/城市、公办/民办性质，1,412 所本科 + 1,540 所专科），名单截至 2026 年 6 月 17 日。游戏使用 75 个本科、33 个高职专科专业样本及按校配置的硕博方向。专业组合和学位层次仅供游戏模拟，实际开设情况以当年招生目录为准。基础包 Lv.1 掉率为 `N 54.00% · R 34.00% · SR 10.35% · SSR 1.50% · UR 0.15%`，十连前九张均低于 `SR` 时，第十张保底 `SR`。院校与专业组合及专业评级由游戏规则模拟。
-3. **四大主题卡包**：
-   - 在校生基础包（Lv.1，4,383.91 万专本硕博全学历真实分布）
-   - 高考统招志愿包（Lv.2，仅出高考统招专/本科，带“服从调剂”判定）
-   - 考研上岸冲刺包（Lv.4，100% 硕士研究生）
-   - 科研深造限定包（Lv.6，保研直博/硕博连读/考博 · 40% 硕 + 60% 博）
-   - 支持页面内勾选 **“Demo 一键解锁全部卡包”** 直接体验所有卡包。
-4. **程序化像素小人与实体收藏卡视觉**：内置 `96×54` 低分辨率程序化像素画引擎（[pixel-art.js](pixel-art.js)），依据专业大类（电脑桌/工地/实验室/医院/法庭/K线/图书馆/操场/农田/高铁车间等）、职业服饰、**发量（含光头高亮反光与脱发）**、熬夜黑眼圈与延毕乌云动态拼装；配备纸质纹理、SSR/UR 全息光栅、学籍机读码（MRZ）、原生 Canvas **高清 PNG 分享图导出**以及手机竖屏底部固定导航栏。
+向右撕开卡包，抽取一张中国高校学生档案卡。每张卡都有院校、专业、学历、六维属性和命运词条。你可以在校友图鉴里按学校档案的稀有度、学历和收藏状态筛选，也可以把喜欢的卡导出为 PNG。
 
-## 本地运行方式
+### 选一个卡包
 
-本项目为**单文件纯静态 HTML**（无任何外部 CDN / 图片 / 字体依赖）：
+| 卡包 | 解锁等级 | 抽取范围 |
+| --- | --- | --- |
+| 在校生基础包 | Lv.1 | 专科、本科、硕士、博士 |
+| 高考统招志愿包 | Lv.2 | 专科和本科，本科有机会触发专业调剂 |
+| 考研上岸冲刺包 | Lv.4 | 只出硕士 |
+| 科研深造限定包 | Lv.6 | 初始权重为硕士 40%、博士 60% |
 
-- **方式一（最简单）**：直接在文件管理器中双击打开 [index.html](index.html)。
-- **方式二（本地静态服务器）**：在项目目录下运行任意静态服务，例如：
-  ```bash
-  npx serve .
-  ```
+勾选「Demo 一键解锁全部卡包」即可试用全部主题。基础包 Lv.1 单抽概率为 N 54%、R 34%、SR 10.35%、SSR 1.50%、UR 0.15%。十连前九张若均低于 SR，第十张保底 SR。
 
-## 部署到 Cloudflare Pages
+卡面使用程序生成的 96 × 54 像素画。撕包时会出现星光，十连结果逐张翻开。系统开启「减少动态效果」后，主要开包动画会自动关闭。
 
-由于项目仅包含纯静态文件，可直接将 `china-college-cards` 文件夹上传至 **Cloudflare Pages**、Vercel 或任意对象存储 + CDN 托管，无需任何后端服务器与数据库。
+进度保存在当前浏览器的 `localStorage` 中。换设备、换域名或清理浏览器数据前，请先在「存档管理」中导出存档。
+
+### 数据与模拟范围
+
+游戏名称取自约 4,384 万在校生的统计规模。基础包参考《2025 年全国教育事业发展统计公报》，专科、本科、硕士、博士的初始权重分别为 40.29%、49.90%、8.09%、1.72%。
+
+院校名单来自 [roy-tian/cn-universities](https://github.com/roy-tian/cn-universities)（MIT），截至 2026 年 6 月 17 日，包含 1,412 所本科院校和 1,540 所专科院校。游戏选取了 75 个本科专业和 33 个专科专业，并为部分高校单独配置硕博方向。院校与专业组合、研究生培养方向和评级均为游戏模拟，报考请查阅各校当年招生目录。
+
+### 本地运行与部署
+
+在仓库根目录启动静态服务器，然后访问 [本地游戏](http://127.0.0.1:18433/)。
+
+```sh
+python3 -m http.server 18433 --bind 127.0.0.1
+```
+
+静态版只需将 [index.html](index.html)、[schools-data.js](schools-data.js) 和 [pixel-art.js](pixel-art.js) 放在同一目录，无需构建。若要测试访问计数，使用 Node.js 22.12+ 在仓库根目录运行下方命令，然后访问 [本地 Worker](http://127.0.0.1:18432/)。
+
+```sh
+npx wrangler@4.171.1 dev --local --port 18432
+```
+
+[worker.js](worker.js) 通过 D1 提供 `/api/visits`。自行部署到 Cloudflare Workers 时，在 [wrangler.jsonc](wrangler.jsonc) 中将 `DB` 绑定到自己的 D1 数据库，并在 Worker 的 `ALLOWED_ORIGINS` 中填写站点来源。
+
+## English
+
+**[Play China College Cards](https://cards.mrshitsun.com/)** · [简体中文](#简体中文)
+
+Drag the seal to the right to reveal a student profile from a college in China. Each card features a school, a field of study, a degree level, six stats, and a set of life events. Filter your collection by rarity, degree level, or favorites, and export any card as a PNG. The game interface is in Simplified Chinese.
+
+### Choose a pack
+
+| Pack | Unlocks at | What you can draw |
+| --- | --- | --- |
+| Student Life | Lv.1 | Short-cycle, bachelor’s, master’s, and doctoral students |
+| College Entrance | Lv.2 | Short-cycle and bachelor’s students, with possible major reassignment for bachelor’s students |
+| Master’s Admission | Lv.4 | Master’s students only |
+| Research Track | Lv.6 | Starting weights of 40% master’s and 60% doctoral students |
+
+Check **Demo 一键解锁全部卡包** to try all four packs. A single draw from the level 1 Student Life pack has the following odds: N 54%, R 34%, SR 10.35%, SSR 1.50%, and UR 0.15%. If the first nine cards in a ten-pack draw are all below SR, the tenth is guaranteed to be SR.
+
+Each card features procedurally generated 96 × 54 pixel art. Sparks fly as a pack opens, and ten-card draws flip over one at a time. The main reveal effects respect your system’s reduced motion preference.
+
+Progress is stored in your browser’s `localStorage`. Export your save from **存档管理** before switching devices or domains, or clearing browser data.
+
+### Data and simulation
+
+The Chinese title means “one in 43.84 million,” a reference to the student population represented in the game. The starting weights draw on China’s 2025 national education statistics bulletin. Short-cycle, bachelor’s, master’s, and doctoral students account for 40.29%, 49.90%, 8.09%, and 1.72% respectively.
+
+The [roy-tian/cn-universities](https://github.com/roy-tian/cn-universities) dataset (MIT) lists 1,412 undergraduate institutions and 1,540 short-cycle colleges as of June 17, 2026. The game samples 75 undergraduate majors and 33 short-cycle majors, with separate graduate fields for selected universities. School and program pairings, graduate study options, and ratings are simulated. Consult each institution’s current admissions catalog for actual offerings.
+
+### Run locally and deploy
+
+From the repository root, start a static server and [open the game](http://127.0.0.1:18433/).
+
+```sh
+python3 -m http.server 18433 --bind 127.0.0.1
+```
+
+For static hosting, keep [index.html](index.html), [schools-data.js](schools-data.js), and [pixel-art.js](pixel-art.js) together. No build is required. To test the optional visit counter, run the following command from the repository root with Node.js 22.12+ and [open the local Worker](http://127.0.0.1:18432/).
+
+```sh
+npx wrangler@4.171.1 dev --local --port 18432
+```
+
+[worker.js](worker.js) serves `/api/visits` using Cloudflare D1. For your own Workers deployment, bind `DB` to your D1 database in [wrangler.jsonc](wrangler.jsonc) and add your site’s origin to `ALLOWED_ORIGINS` in the Worker.
